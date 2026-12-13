@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Valence Joseph — Editorial Styles & Architectural Refinements
+   Palette:
+     Deep Navy:     #152F46
+     Navy Dark:     #0E2233
+     Muted Gold:    #D2B375 (dark backgrounds, accents, primary gold button)
+     Antique Gold:  #8B6A28 (accessible WCAG AA eyebrows & accents on light bg)
+     Warm Cream:    #F7F5EF (warm paper ground)
+     Pure White:    #FFFFFF
+   ========================================================================== */
+
+:root {
+  --navy: #152F46;
+  --navy-dark: #0E2233;
+  --gold: #D2B375;
+  --gold-hover: #C4A260;
+  --gold-text: #8B6A28;
+  --cream: #F7F5EF;
+  --cream-deep: #ECE7DB;
+  --ink: #1E2B37;
+  --ink-muted: #52616E;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Reserve space for fixed mobile contact bar inside dark footer so no light seam shows */
+@media (max-width: 767px) {
+  footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Accessible focus ring across light and dark surfaces */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Editorial underline link with subtle hover slide */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 3px;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.3;
+  transition: opacity 200ms ease, background-color 200ms ease;
+}
+
+.editorial-link:hover::after {
+  opacity: 1;
+  background-color: var(--gold-text);
+}
+
+/* Editorial service cell (hairline ledger — no SaaS card shadows or hover bounce) */
+.service-cell {
+  position: relative;
+  background-color: transparent;
+  transition: background-color 240ms ease;
+}
+
+.service-cell::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--gold-text);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-cell:hover,
+.service-cell:focus-visible {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.service-cell:hover::before,
+.service-cell:focus-visible::before {
+  width: 100%;
+}
+
+/* Quiet, dignified studio frame for portrait placeholders (zero developer copy) */
+.portrait-mat {
+  background: linear-gradient(160deg, #EFECE3 0%, #E3DDD0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-mat::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(139, 106, 40, 0.22);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.portrait-mat-circle::after {
+  inset: 6px;
+}
+
+/* Understated scroll reveal (calm fade, minimal travel) */
+.js-enabled .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 550ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js-enabled .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .service-cell,
+  .service-cell::before {
+    transition: none;
+  }
+}
+
+/* Sticky mobile bottom bar safe-area support */
+.mobile-sticky-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -6px 24px rgba(14, 34, 51, 0.28);
+}
+
+/* Custom subtle select chevron */
+.custom-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2352616E' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 0.95rem;
+  padding-right: 2.5rem;
+}
+
+/* Modal backdrop */
+dialog::backdrop {
+  background: rgba(14, 34, 51, 0.68);
+  backdrop-filter: blur(2px);
+}
