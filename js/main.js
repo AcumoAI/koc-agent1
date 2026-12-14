@@ -183,7 +183,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 3. Hero Entrance, Subtle Parallax & Transparent-to-Frosted Auto-Hide Header
+  // 3. Hero Entrance, Subtle Parallax & Sticky Transparent-to-Frosted Header
   // -------------------------------------------------------------------------
   const heroSection = document.getElementById("top");
   const heroBg = document.getElementById("hero-parallax-bg");
@@ -199,7 +199,6 @@
     });
   }
 
-  let lastScrollY = window.scrollY || 0;
   let scrollTicking = false;
 
   function updateHeaderAndParallax() {
@@ -214,12 +213,6 @@
         siteHeader.classList.add("is-light");
         siteHeader.classList.remove("is-solid");
       }
-
-      if (!menuOpen && y > 180 && y - lastScrollY > 8) {
-        siteHeader.classList.add("is-hidden");
-      } else if (y < lastScrollY - 4 || y <= 140 || menuOpen) {
-        siteHeader.classList.remove("is-hidden");
-      }
     }
 
     if (heroBg && !prefersReducedMotion && window.innerWidth >= 1024 && y < window.innerHeight * 1.3) {
@@ -227,7 +220,6 @@
       heroBg.style.transform = `translate3d(0, ${offset}px, 0) scale(1)`;
     }
 
-    lastScrollY = y;
     scrollTicking = false;
   }
 

@@ -249,7 +249,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   min-height: 3.25rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.85rem;
   font-family: var(--f-sans);
   font-size: 0.72rem;
   font-weight: 500;
@@ -262,7 +262,7 @@ textarea:focus-visible {
 
 .arch-btn--sm .arch-btn__main {
   min-height: 2.75rem;
-  padding: 0.65rem 1.2rem;
+  padding: 0.65rem 1.4rem;
   font-size: 0.68rem;
   letter-spacing: 0.18em;
 }
@@ -283,40 +283,12 @@ textarea:focus-visible {
   z-index: 1;
 }
 
-.arch-btn__tile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.25rem;
-  min-height: 3.25rem;
-  flex-shrink: 0;
-  background-color: var(--navy);
-  color: var(--gold);
-  transition: background-color 360ms var(--ease-editorial), color 360ms var(--ease-editorial);
-}
-
-.arch-btn--sm .arch-btn__tile {
-  width: 2.75rem;
-  min-height: 2.75rem;
-}
-
-.arch-btn__tile svg {
-  width: 15px;
-  height: 15px;
-  transition: transform 360ms var(--ease-editorial);
-}
-
 .arch-btn:hover .arch-btn__main::before,
 .arch-btn:focus-visible .arch-btn__main::before {
   transform: scaleX(1);
 }
 
-.arch-btn:hover .arch-btn__tile svg,
-.arch-btn:focus-visible .arch-btn__tile svg {
-  transform: rotate(45deg);
-}
-
-/* Variant: Light Cream/White fill + Gold Arrow Tile (Hero & Header over dark Hero) */
+/* Variant: Light Cream/White fill (Hero & Header over dark Hero) */
 .arch-btn--light .arch-btn__main {
   background-color: var(--cream);
   color: var(--navy);
@@ -327,20 +299,10 @@ textarea:focus-visible {
   background-color: var(--gold);
 }
 
-.arch-btn--light .arch-btn__tile {
-  background-color: var(--gold);
-  color: var(--navy-dark);
-}
-
 .arch-btn--light:hover .arch-btn__main,
 .arch-btn--light:focus-visible .arch-btn__main {
   color: var(--navy-dark);
   border-color: var(--gold);
-}
-
-.arch-btn--light:hover .arch-btn__tile,
-.arch-btn--light:focus-visible .arch-btn__tile {
-  background-color: var(--gold-hover);
 }
 
 /* Variant: Primary Gold CTA (Book an Appointment on Deep Navy Contact section) */
@@ -354,20 +316,10 @@ textarea:focus-visible {
   background-color: var(--gold-hover);
 }
 
-.arch-btn--gold .arch-btn__tile {
-  background-color: var(--gold);
-  color: var(--navy-dark);
-}
-
 .arch-btn--gold:hover .arch-btn__main,
 .arch-btn--gold:focus-visible .arch-btn__main {
   color: var(--navy-dark);
   border-color: var(--gold-hover);
-}
-
-.arch-btn--gold:hover .arch-btn__tile,
-.arch-btn--gold:focus-visible .arch-btn__tile {
-  background-color: var(--gold-hover);
 }
 
 /* Variant: Outline on Light Surfaces (White & Warm Cream) */
@@ -381,20 +333,10 @@ textarea:focus-visible {
   background-color: var(--navy);
 }
 
-.arch-btn--outline .arch-btn__tile {
-  background-color: var(--navy);
-  color: var(--gold);
-}
-
 .arch-btn--outline:hover .arch-btn__main,
 .arch-btn--outline:focus-visible .arch-btn__main {
   color: var(--white);
   border-color: var(--navy);
-}
-
-.arch-btn--outline:hover .arch-btn__tile,
-.arch-btn--outline:focus-visible .arch-btn__tile {
-  background-color: var(--navy-light);
 }
 
 /* Variant: Outline on Dark Navy Surfaces (Knights CTA, Save My Contact) */
@@ -408,23 +350,13 @@ textarea:focus-visible {
   background-color: var(--gold);
 }
 
-.arch-btn--outline-dark .arch-btn__tile {
-  background-color: var(--gold);
-  color: var(--navy-dark);
-}
-
 .arch-btn--outline-dark:hover .arch-btn__main,
 .arch-btn--outline-dark:focus-visible .arch-btn__main {
   color: var(--navy-dark);
   border-color: var(--gold);
 }
 
-.arch-btn--outline-dark:hover .arch-btn__tile,
-.arch-btn--outline-dark:focus-visible .arch-btn__tile {
-  background-color: var(--gold-hover);
-}
-
-/* Variant: Solid Deep Navy CTA (Callback Form Submit, Mobile Menu CTA) */
+/* Variant: Solid Deep Navy CTA (Callback Form Submit, LinkedIn CTA, Mobile Menu CTA) */
 .arch-btn--solid .arch-btn__main {
   background-color: var(--navy);
   color: var(--white);
@@ -435,20 +367,10 @@ textarea:focus-visible {
   background-color: var(--navy-light);
 }
 
-.arch-btn--solid .arch-btn__tile {
-  background-color: var(--navy);
-  color: var(--gold);
-}
-
 .arch-btn--solid:hover .arch-btn__main,
 .arch-btn--solid:focus-visible .arch-btn__main {
   color: var(--white);
   border-color: var(--navy-light);
-}
-
-.arch-btn--solid:hover .arch-btn__tile,
-.arch-btn--solid:focus-visible .arch-btn__tile {
-  background-color: var(--navy-dark);
 }
 
 .arch-btn:disabled {
@@ -460,12 +382,8 @@ textarea:focus-visible {
   transform: scaleX(0);
 }
 
-.arch-btn:disabled:hover .arch-btn__tile svg {
-  transform: none;
-}
-
 /* ==========================================================================
-   00. Fixed Transparent-to-Frosted Auto-Hide Header
+   00. Fixed Sticky Transparent-to-Frosted Header
    ========================================================================== */
 .arch-header {
   position: fixed;
@@ -480,7 +398,6 @@ textarea:focus-visible {
     background-color 360ms var(--ease-editorial),
     border-color 360ms var(--ease-editorial),
     padding 320ms var(--ease-editorial),
-    transform 420ms var(--ease-editorial),
     color 320ms var(--ease-editorial);
 }
 
@@ -497,10 +414,6 @@ textarea:focus-visible {
   color: var(--navy);
   padding-top: 12px;
   padding-bottom: 12px;
-}
-
-.arch-header.is-hidden {
-  transform: translateY(-100%);
 }
 
 .arch-header__grid {
@@ -587,24 +500,14 @@ textarea:focus-visible {
   background-color: var(--navy-light);
 }
 
-.arch-header.is-solid .arch-header-cta .arch-btn__tile {
-  background-color: var(--navy);
-  color: var(--gold);
-}
-
 .arch-header.is-solid .arch-header-cta:hover .arch-btn__main,
 .arch-header.is-solid .arch-header-cta:focus-visible .arch-btn__main {
   color: var(--white);
   border-color: var(--navy-light);
 }
 
-.arch-header.is-solid .arch-header-cta:hover .arch-btn__tile,
-.arch-header.is-solid .arch-header-cta:focus-visible .arch-btn__tile {
-  background-color: var(--navy-dark);
-}
-
 /* ==========================================================================
-   01. Full-Bleed Architectural Hero Section (Deep Navy Atmospheric Veil)
+   01. Full-Bleed Sanctuary Split Hero (Portrait Left, Deep Navy Copy Right)
    ========================================================================== */
 .arch-hero {
   position: relative;
@@ -618,7 +521,7 @@ textarea:focus-visible {
 
 @media (min-width: 1024px) {
   .arch-hero {
-    min-height: clamp(700px, 100svh, 940px);
+    min-height: clamp(680px, 100svh, 900px);
   }
 }
 
@@ -631,11 +534,11 @@ textarea:focus-visible {
 
 .arch-hero__bg {
   width: 100%;
-  height: 115%;
+  height: 112%;
   object-fit: cover;
-  object-position: center 45%;
-  filter: saturate(0.42) contrast(1.04) brightness(0.75);
-  transform: scale(1.08);
+  object-position: left center;
+  filter: saturate(0.72) contrast(1.03) brightness(0.92);
+  transform: scale(1.06);
   transition: transform 2.4s var(--ease-editorial);
   will-change: transform;
 }
@@ -644,12 +547,18 @@ textarea:focus-visible {
   transform: scale(1);
 }
 
-/* Dual-layer Deep Navy gradient veil honoring #0E2233 / #152F46 */
+/* Deep Navy atmospheric veil preserving left sanctuary & seamless solid navy right half */
 .arch-hero__veil {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(14, 34, 51, 0.84) 0%, rgba(21, 47, 70, 0.76) 55%, rgba(14, 34, 51, 0.90) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 34, 51, 0.88) 0%,
+    rgba(14, 34, 51, 0.80) 48%,
+    rgba(14, 34, 51, 0.42) 76%,
+    rgba(14, 34, 51, 0.65) 100%
+  );
 }
 
 @media (min-width: 1024px) {
@@ -657,12 +566,13 @@ textarea:focus-visible {
     background:
       linear-gradient(
         90deg,
-        rgba(14, 34, 51, 0.92) 0%,
-        rgba(21, 47, 70, 0.80) 42%,
-        rgba(21, 47, 70, 0.42) 76%,
-        rgba(14, 34, 51, 0.34) 100%
+        rgba(14, 34, 51, 0.28) 0%,
+        rgba(14, 34, 51, 0.14) 24%,
+        rgba(14, 34, 51, 0.36) 42%,
+        rgba(14, 34, 51, 0.90) 53%,
+        rgba(14, 34, 51, 0.96) 100%
       ),
-      linear-gradient(180deg, rgba(14, 34, 51, 0.42) 0%, transparent 26%, transparent 62%, rgba(14, 34, 51, 0.62) 100%);
+      linear-gradient(180deg, rgba(10, 26, 40, 0.58) 0%, transparent 24%, transparent 74%, rgba(10, 26, 40, 0.45) 100%);
   }
 }
 
@@ -676,8 +586,8 @@ textarea:focus-visible {
 
 @media (min-width: 1024px) {
   .arch-hero__inner {
-    padding-top: 120px;
-    padding-bottom: 72px;
+    padding-top: 112px;
+    padding-bottom: 64px;
   }
 }
 
@@ -689,53 +599,93 @@ textarea:focus-visible {
 
 @media (min-width: 1024px) {
   .arch-hero__main {
-    max-width: 52%;
+    margin-left: auto;
+    width: 50%;
+    max-width: 640px;
+    padding-left: clamp(24px, 3.5vw, 52px);
   }
 }
 
 .arch-hero__copy-shadow {
-  text-shadow: 0 2px 12px rgba(14, 34, 51, 0.65);
+  text-shadow: 0 2px 14px rgba(10, 24, 38, 0.55);
 }
 
-/* Hero inline call link */
-.arch-call-link {
-  position: relative;
+/* Warm-cream pill primary CTA button (no arrow) */
+.arch-hero-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  justify-content: center;
+  min-height: 3.35rem;
+  padding: 0.85rem 2.1rem;
+  border-radius: 9999px;
+  background-color: #F5EFE1;
+  color: var(--navy);
+  font-family: var(--f-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -10px rgba(6, 16, 26, 0.55);
+  transition: background-color 260ms var(--ease-editorial), color 260ms ease, transform 260ms var(--ease-editorial);
+}
+
+.arch-hero-pill:hover,
+.arch-hero-pill:focus-visible {
+  background-color: var(--gold);
+  color: var(--navy-dark);
+  transform: translateY(-1px);
+}
+
+/* Hero circular phone icon + Call Me action */
+.arch-hero-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 240ms ease;
+}
+
+.arch-hero-call__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  transition: border-color 240ms ease, background-color 240ms ease, color 240ms ease;
+}
+
+.arch-hero-call__label {
   font-family: var(--f-sans);
   font-size: 0.75rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--white);
-  padding: 6px 0;
-  text-decoration: none;
-  transition: color 240ms ease;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  transition: border-color 240ms ease, color 240ms ease;
 }
 
-.arch-call-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: rgba(210, 179, 117, 0.45);
-  transition: background-color 240ms ease;
-}
-
-.arch-call-link:hover,
-.arch-call-link:focus-visible {
+.arch-hero-call:hover .arch-hero-call__circle,
+.arch-hero-call:focus-visible .arch-hero-call__circle {
+  border-color: var(--gold);
+  background-color: rgba(210, 179, 117, 0.12);
   color: var(--gold);
 }
 
-.arch-call-link:hover::after,
-.arch-call-link:focus-visible::after {
-  background-color: var(--gold);
+.arch-hero-call:hover .arch-hero-call__label,
+.arch-hero-call:focus-visible .arch-hero-call__label {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
 }
 
-/* Desktop Right Cutout Portrait + Overlapping Crisp White Namecard */
+/* Desktop Left Cutout Portrait + Lower-Right Blazer Namecard */
 .arch-hero__dport {
   display: none;
 }
@@ -744,13 +694,13 @@ textarea:focus-visible {
   .arch-hero__dport {
     display: flex;
     align-items: flex-end;
-    justify-content: flex-end;
+    justify-content: flex-start;
     position: absolute;
-    right: clamp(24px, 4.5vw, 80px);
+    left: clamp(9%, 11.5vw, 178px);
     bottom: 0;
     z-index: 11;
-    height: calc(100% - 102px);
-    max-height: 790px;
+    height: calc(100% - 96px);
+    max-height: 750px;
     pointer-events: none;
   }
 }
@@ -764,71 +714,73 @@ textarea:focus-visible {
 .arch-hero__cutout {
   height: 100%;
   width: auto;
-  max-width: 44vw;
+  max-width: 39vw;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 25px 35px rgba(8, 20, 32, 0.52));
+  filter: drop-shadow(0 24px 36px rgba(6, 16, 26, 0.55));
   user-select: none;
 }
 
 /* If user later drops a non-cutout studio photo into config.js, frame it cleanly */
 .arch-hero__custom-photo {
   height: 82%;
-  width: 390px;
+  width: 380px;
   object-fit: cover;
   object-position: top center;
   border: 1px solid rgba(210, 179, 117, 0.30);
   box-shadow: 0 28px 56px rgba(8, 20, 32, 0.48);
 }
 
+/* Crisp warm-white Valence Joseph tag positioned on lower-right edge of blazer */
 .arch-namecard {
   position: absolute;
-  left: -48px;
-  bottom: 64px;
+  right: -34px;
+  bottom: 22px;
   z-index: 14;
-  min-width: 288px;
-  max-width: 340px;
-  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 248px;
+  background-color: #F7F5EF;
   color: var(--navy);
-  border-left: 3px solid var(--gold);
-  padding: 20px 24px;
-  box-shadow: 0 20px 40px rgba(8, 20, 32, 0.38);
+  border-radius: 6px;
+  padding: 14px 22px 14px 18px;
+  box-shadow: 0 18px 38px rgba(6, 16, 26, 0.42);
   pointer-events: auto;
 }
 
-.arch-namecard__name {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--f-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--navy);
-  line-height: 1.2;
+.arch-namecard__bar {
+  width: 2px;
+  height: 32px;
+  background-color: var(--gold);
+  flex-shrink: 0;
 }
 
-.arch-namecard__rule {
-  height: 1px;
-  background-color: var(--hair);
-  margin: 12px 0;
+.arch-namecard__name {
+  font-family: var(--f-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--navy);
+  line-height: 1.25;
 }
 
 .arch-namecard__meta {
+  margin-top: 3px;
   font-family: var(--f-sans);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  line-height: 1.65;
+  line-height: 1.4;
   color: var(--ink-muted);
 }
 
 /* Mobile Hero Cutout + Namecard */
 .arch-hero__mport {
   position: relative;
-  margin-top: 40px;
+  margin-top: 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -841,7 +793,7 @@ textarea:focus-visible {
 }
 
 .arch-hero__mport-img {
-  width: min(310px, 82vw);
+  width: min(300px, 80vw);
   height: auto;
   display: block;
   object-fit: contain;
@@ -851,14 +803,14 @@ textarea:focus-visible {
 
 .arch-namecard--mobile {
   position: relative;
-  left: auto;
+  right: auto;
   bottom: auto;
-  margin-top: -28px;
-  margin-bottom: 36px;
-  width: 100%;
-  max-width: 340px;
-  min-width: 0;
-  box-shadow: 0 12px 26px rgba(8, 20, 32, 0.28);
+  margin-top: -36px;
+  margin-bottom: 32px;
+  width: auto;
+  max-width: calc(100% - 16px);
+  min-width: 250px;
+  box-shadow: 0 12px 26px rgba(8, 20, 32, 0.32);
 }
 
 /* ==========================================================================
@@ -1007,8 +959,7 @@ textarea:focus-visible {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  justify-content: center;
   min-height: 3.4rem;
   padding: 0.9rem 1.85rem;
   background-color: var(--navy);
@@ -1024,22 +975,9 @@ textarea:focus-visible {
   transition: background-color 280ms var(--ease-editorial), color 280ms ease;
 }
 
-.arch-cta-solid svg {
-  width: 14px;
-  height: 14px;
-  color: var(--gold);
-  flex-shrink: 0;
-  transition: transform 320ms var(--ease-editorial);
-}
-
 .arch-cta-solid:hover,
 .arch-cta-solid:focus-visible {
   background-color: var(--navy-light);
-}
-
-.arch-cta-solid:hover svg,
-.arch-cta-solid:focus-visible svg {
-  transform: translate(2px, -2px);
 }
 
 .arch-services-grid {
@@ -1369,10 +1307,8 @@ select.arch-input {
     transition: none;
   }
   .arch-btn__main::before,
-  .arch-btn__tile svg,
   .arch-service-tile,
   .arch-service-tile::before,
-  .arch-cta-solid svg,
   .arch-header {
     transition: none;
   }
