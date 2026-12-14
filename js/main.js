@@ -2,13 +2,14 @@
  * Valence Joseph — Interactive Client Logic
  * Handles:
  *  - Centralized config hydration (links, contact info, real photo swap)
+ *  - Transparent-to-frosted auto-hide architectural header & subtle hero parallax
  *  - Mobile navigation drawer
- *  - Service card -> Contact form prefill & smooth scroll
+ *  - Service row -> Contact form prefill & smooth scroll
  *  - Downloadable .vcf digital business card ("Save My Contact")
  *  - Resend-backed Request a Call Back form submission
  *  - UTM capture (for parish/business card QR codes) & GA4 event tracking
  *  - Privacy & Legal Disclosures accessible modals
- *  - Subtle scroll-reveal animations
+ *  - Subtle editorial scroll-reveal animations
  */
 (function () {
   "use strict";
@@ -19,6 +20,8 @@
   const agent = config.agent || {};
   const photos = config.photos || {};
   const analytics = config.analytics || {};
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // -------------------------------------------------------------------------
   // 1. UTM Capture & GA4 Initialization / Conversion Tracking
@@ -132,20 +135,34 @@
       });
     }
 
-    // Swap photo placeholders automatically if real paths are configured
+    // Swap sample portraits automatically if real photography paths are configured
     if (photos.headshot) {
-      ["headshot-mobile", "headshot-desktop"].forEach((slot) => {
-        const el = document.querySelector(`[data-photo-slot="${slot}"]`);
-        if (!el) return;
-        el.classList.remove("portrait-mat", "portrait-mat-circle");
-        el.innerHTML = `<img src="${photos.headshot}" alt="${photos.headshotAlt || agent.fullName}" class="h-full w-full object-cover object-top" />`;
-      });
+      const alt = photos.headshotAlt || agent.fullName || "Valence Joseph";
+      const isPngCutout = /\.png(\?|$)/i.test(photos.headshot);
+
+      const desktopSlot = document.querySelector('[data-photo-slot="headshot-desktop"]');
+      if (desktopSlot) {
+        const cls = isPngCutout ? "arch-hero__cutout" : "arch-hero__custom-photo";
+        desktopSlot.innerHTML = `<img src="${photos.headshot}" alt="${alt}" class="${cls}" />`;
+      }
+
+      const mobileSlot = document.querySelector('[data-photo-slot="headshot-mobile"]');
+      if (mobileSlot) {
+        const cls = isPngCutout
+          ? "arch-hero__mport-img"
+          : "w-[260px] aspect-[3/4] object-cover object-top border border-white/15 shadow-2xl";
+        mobileSlot.innerHTML = `<img src="${photos.headshot}" alt="${alt}" class="${cls}" />`;
+      }
+
+      const thumbSlot = document.querySelector('[data-photo-slot="headshot-thumb"]');
+      if (thumbSlot) {
+        thumbSlot.innerHTML = `<img src="${photos.headshot}" alt="${alt}" class="h-full w-full object-cover object-top" />`;
+      }
     }
 
     if (photos.familyOrCommunity) {
       const el = document.querySelector('[data-photo-slot="family"]');
       if (el) {
-        el.classList.remove("portrait-mat");
         el.innerHTML = `<img src="${photos.familyOrCommunity}" alt="${photos.familyOrCommunityAlt || "Valence Joseph with family and community"}" class="h-full w-full object-cover" />`;
       }
     }
@@ -166,19 +183,77 @@
   });
 
   // -------------------------------------------------------------------------
-  // 3. Mobile Navigation Drawer
+  // 3. Hero Entrance, Subtle Parallax & Transparent-to-Frosted Auto-Hide Header
   // -------------------------------------------------------------------------
+  const heroSection = document.getElementById("top");
+  const heroBg = document.getElementById("hero-parallax-bg");
+  const siteHeader = document.getElementById("site-header");
   const menuToggle = document.getElementById("mobile-menu-toggle");
   const mobileMenu = document.getElementById("mobile-menu");
   const iconOpen = document.getElementById("menu-icon-open");
   const iconClose = document.getElementById("menu-icon-close");
 
+  if (heroSection) {
+    requestAnimationFrame(() => {
+      heroSection.classList.add("is-ready");
+    });
+  }
+
+  let lastScrollY = window.scrollY || 0;
+  let scrollTicking = false;
+
+  function updateHeaderAndParallax() {
+    const y = window.scrollY || 0;
+    const menuOpen = menuToggle && menuToggle.getAttribute("aria-expanded") === "true";
+
+    if (siteHeader) {
+      if (y > 40 || menuOpen) {
+        siteHeader.classList.remove("is-light");
+        siteHeader.classList.add("is-solid");
+      } else {
+        siteHeader.classList.add("is-light");
+        siteHeader.classList.remove("is-solid");
+      }
+
+      if (!menuOpen && y > 180 && y - lastScrollY > 8) {
+        siteHeader.classList.add("is-hidden");
+      } else if (y < lastScrollY - 4 || y <= 140 || menuOpen) {
+        siteHeader.classList.remove("is-hidden");
+      }
+    }
+
+    if (heroBg && !prefersReducedMotion && window.innerWidth >= 1024 && y < window.innerHeight * 1.3) {
+      const offset = Math.min(y * 0.14, 90);
+      heroBg.style.transform = `translate3d(0, ${offset}px, 0) scale(1)`;
+    }
+
+    lastScrollY = y;
+    scrollTicking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateHeaderAndParallax);
+        scrollTicking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  updateHeaderAndParallax();
+
+  // -------------------------------------------------------------------------
+  // 4. Mobile Navigation Drawer
+  // -------------------------------------------------------------------------
   function setMenuOpen(isOpen) {
     if (!menuToggle || !mobileMenu) return;
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     mobileMenu.classList.toggle("hidden", !isOpen);
     if (iconOpen) iconOpen.classList.toggle("hidden", isOpen);
     if (iconClose) iconClose.classList.toggle("hidden", !isOpen);
+    updateHeaderAndParallax();
   }
 
   if (menuToggle && mobileMenu) {
@@ -197,7 +272,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. Service Card Click -> Smooth Scroll + Auto-Select Topic in Form
+  // 5. Service Row Click -> Smooth Scroll + Auto-Select Topic in Form
   // -------------------------------------------------------------------------
   const topicSelect = document.getElementById("field-topic");
   const nameInput = document.getElementById("field-full-name");
@@ -219,7 +294,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 5. Save My Contact (.vcf Digital Business Card Download)
+  // 6. Save My Contact (.vcf Digital Business Card Download)
   // -------------------------------------------------------------------------
   function downloadVCard() {
     const vcfLines = [
@@ -257,7 +332,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 6. Request a Call Back Form (Resend Serverless API)
+  // 7. Request a Call Back Form (Resend Serverless API)
   // -------------------------------------------------------------------------
   const form = document.getElementById("callback-form");
   const statusEl = document.getElementById("form-status");
@@ -396,7 +471,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // 7. Accessible Compliance Modals (Privacy Policy & Legal Disclosures)
+  // 8. Accessible Compliance Modals (Privacy Policy & Legal Disclosures)
   // -------------------------------------------------------------------------
   document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
@@ -418,7 +493,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 8. Subtle Scroll Reveal (IntersectionObserver)
+  // 9. Editorial Scroll Reveal (IntersectionObserver)
   // -------------------------------------------------------------------------
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && reveals.length) {
@@ -431,7 +506,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {

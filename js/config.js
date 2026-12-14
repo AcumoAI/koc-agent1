@@ -36,9 +36,9 @@ window.SITE_CONFIG = {
 
   /**
    * Optional real photography paths.
+   * Sample images are shown automatically until real photos are configured.
    * When ready, drop authentic photos into /assets/images/ and set the paths
-   * below (e.g. "assets/images/valence-headshot.jpg"). Empty string keeps the
-   * refined editorial placeholder frame visible.
+   * below (e.g. "assets/images/valence-headshot.png" or ".jpg").
    */
   photos: {
     headshot: "",

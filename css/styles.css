@@ -1,24 +1,50 @@
 /* ==========================================================================
-   Valence Joseph — Editorial Styles & Architectural Refinements
-   Palette:
-     Deep Navy:     #152F46
-     Navy Dark:     #0E2233
-     Muted Gold:    #D2B375 (dark backgrounds, accents, primary gold button)
-     Antique Gold:  #8B6A28 (accessible WCAG AA eyebrows & accents on light bg)
-     Warm Cream:    #F7F5EF (warm paper ground)
-     Pure White:    #FFFFFF
+   Valence Joseph — Architectural Editorial Design System
+   Original Brand Color Scheme (Knights of Columbus Heritage Palette):
+     Deep Navy      : #152F46 (primary dark surface, headings, primary buttons)
+     Navy Dark      : #0E2233 (deep footer, mobile sticky bar, text on gold)
+     Navy Light     : #1D3E5B (navy hover / elevated accents)
+     Muted Gold     : #D2B375 (dark-surface accents, accent bars, gold CTAs)
+     Gold Hover     : #C4A260 (gold hover states)
+     Antique Gold   : #8B6A28 (WCAG AA gold eyebrows, numbers & borders on light)
+     Warm Cream     : #F7F5EF (warm editorial paper ground)
+     Cream Deep     : #ECE7DB (secondary warm stone/cream surface)
+     Pure White     : #FFFFFF (clean light surfaces & stationery cards)
+     Ink / Muted    : #1E2B37 / #52616E
+   Typography:
+     Display : Italiana (uppercase hairline editorial serif)
+     Body/UI : Inter Tight (crisp neo-grotesk, weights 300–700)
+     Quote   : Cormorant Garamond (italic editorial serif)
    ========================================================================== */
 
 :root {
   --navy: #152F46;
   --navy-dark: #0E2233;
+  --navy-light: #1D3E5B;
   --gold: #D2B375;
   --gold-hover: #C4A260;
   --gold-text: #8B6A28;
   --cream: #F7F5EF;
   --cream-deep: #ECE7DB;
+  --white: #FFFFFF;
   --ink: #1E2B37;
   --ink-muted: #52616E;
+
+  --hair: rgba(21, 47, 70, 0.13);
+  --hair-dark: rgba(210, 179, 117, 0.22);
+  --hair-white: rgba(255, 255, 255, 0.14);
+  --shadow-soft: 0 30px 60px -30px rgba(14, 34, 51, 0.26);
+
+  --f-display: "Italiana", Georgia, "Times New Roman", serif;
+  --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-quote: "Cormorant Garamond", Georgia, serif;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
@@ -30,13 +56,22 @@ html {
 body {
   background-color: var(--cream);
   color: var(--ink);
-  font-family: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--f-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
 }
 
-/* Reserve space for fixed mobile contact bar inside dark footer so no light seam shows */
+::selection {
+  background: rgba(210, 179, 117, 0.35);
+  color: var(--navy);
+}
+
+/* Reserve space for fixed mobile bottom bar inside dark footer */
 @media (max-width: 767px) {
   footer {
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -50,85 +85,1251 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Editorial underline link with subtle hover slide */
-.editorial-link {
+/* ==========================================================================
+   Layout Container & Alternating Original Brand Surfaces
+   ========================================================================== */
+.arch-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .arch-wrap {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .arch-wrap {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+.arch-sec {
+  padding-top: 84px;
+  padding-bottom: 84px;
+}
+
+@media (min-width: 768px) {
+  .arch-sec {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .arch-sec {
+    padding-top: 136px;
+    padding-bottom: 136px;
+  }
+}
+
+.surface-white {
+  background-color: var(--white);
+  color: var(--ink);
+}
+
+.surface-cream {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.surface-navy {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.surface-navy-dark {
+  background-color: var(--navy-dark);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   Typography Primitives
+   ========================================================================== */
+.arch-label {
+  display: block;
+  font-family: var(--f-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  line-height: 1.4;
+}
+
+.arch-h1 {
+  font-family: var(--f-display);
+  font-size: clamp(2.65rem, 4.7vw, 4.65rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.02;
+  color: var(--white);
+}
+
+.arch-title {
+  font-family: var(--f-display);
+  font-size: 2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.06;
+}
+
+@media (min-width: 768px) {
+  .arch-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .arch-title {
+    font-size: 3rem;
+  }
+}
+
+.arch-lead {
+  font-family: var(--f-sans);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+  .arch-lead {
+    font-size: 1.125rem;
+  }
+}
+
+.surface-navy .arch-lead,
+.surface-navy-dark .arch-lead {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.arch-quote {
+  font-family: var(--f-quote);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.375;
+}
+
+/* ==========================================================================
+   Signature Dual-Box Split CTA Buttons (.arch-btn) — Navy & Gold Palette
+   ========================================================================== */
+.arch-btn {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+.arch-btn--full {
+  width: 100%;
+}
+
+.arch-btn--full .arch-btn__main {
+  flex: 1 1 auto;
+}
+
+.arch-btn__main {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 3px;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--f-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.15;
+  overflow: hidden;
+  transition: color 360ms var(--ease-editorial), border-color 360ms var(--ease-editorial);
 }
 
-.editorial-link::after {
+.arch-btn--sm .arch-btn__main {
+  min-height: 2.75rem;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+}
+
+.arch-btn__main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--navy);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-editorial);
+  z-index: 0;
+}
+
+.arch-btn__text {
+  position: relative;
+  z-index: 1;
+}
+
+.arch-btn__tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  min-height: 3.25rem;
+  flex-shrink: 0;
+  background-color: var(--navy);
+  color: var(--gold);
+  transition: background-color 360ms var(--ease-editorial), color 360ms var(--ease-editorial);
+}
+
+.arch-btn--sm .arch-btn__tile {
+  width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.arch-btn__tile svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 360ms var(--ease-editorial);
+}
+
+.arch-btn:hover .arch-btn__main::before,
+.arch-btn:focus-visible .arch-btn__main::before {
+  transform: scaleX(1);
+}
+
+.arch-btn:hover .arch-btn__tile svg,
+.arch-btn:focus-visible .arch-btn__tile svg {
+  transform: rotate(45deg);
+}
+
+/* Variant: Light Cream/White fill + Gold Arrow Tile (Hero & Header over dark Hero) */
+.arch-btn--light .arch-btn__main {
+  background-color: var(--cream);
+  color: var(--navy);
+  border: 1px solid var(--cream);
+}
+
+.arch-btn--light .arch-btn__main::before {
+  background-color: var(--gold);
+}
+
+.arch-btn--light .arch-btn__tile {
+  background-color: var(--gold);
+  color: var(--navy-dark);
+}
+
+.arch-btn--light:hover .arch-btn__main,
+.arch-btn--light:focus-visible .arch-btn__main {
+  color: var(--navy-dark);
+  border-color: var(--gold);
+}
+
+.arch-btn--light:hover .arch-btn__tile,
+.arch-btn--light:focus-visible .arch-btn__tile {
+  background-color: var(--gold-hover);
+}
+
+/* Variant: Primary Gold CTA (Book an Appointment on Deep Navy Contact section) */
+.arch-btn--gold .arch-btn__main {
+  background-color: var(--gold);
+  color: var(--navy-dark);
+  border: 1px solid var(--gold);
+}
+
+.arch-btn--gold .arch-btn__main::before {
+  background-color: var(--gold-hover);
+}
+
+.arch-btn--gold .arch-btn__tile {
+  background-color: var(--gold);
+  color: var(--navy-dark);
+}
+
+.arch-btn--gold:hover .arch-btn__main,
+.arch-btn--gold:focus-visible .arch-btn__main {
+  color: var(--navy-dark);
+  border-color: var(--gold-hover);
+}
+
+.arch-btn--gold:hover .arch-btn__tile,
+.arch-btn--gold:focus-visible .arch-btn__tile {
+  background-color: var(--gold-hover);
+}
+
+/* Variant: Outline on Light Surfaces (White & Warm Cream) */
+.arch-btn--outline .arch-btn__main {
+  background-color: transparent;
+  color: var(--navy);
+  border: 1px solid rgba(21, 47, 70, 0.35);
+}
+
+.arch-btn--outline .arch-btn__main::before {
+  background-color: var(--navy);
+}
+
+.arch-btn--outline .arch-btn__tile {
+  background-color: var(--navy);
+  color: var(--gold);
+}
+
+.arch-btn--outline:hover .arch-btn__main,
+.arch-btn--outline:focus-visible .arch-btn__main {
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.arch-btn--outline:hover .arch-btn__tile,
+.arch-btn--outline:focus-visible .arch-btn__tile {
+  background-color: var(--navy-light);
+}
+
+/* Variant: Outline on Dark Navy Surfaces (Knights CTA, Save My Contact) */
+.arch-btn--outline-dark .arch-btn__main {
+  background-color: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.arch-btn--outline-dark .arch-btn__main::before {
+  background-color: var(--gold);
+}
+
+.arch-btn--outline-dark .arch-btn__tile {
+  background-color: var(--gold);
+  color: var(--navy-dark);
+}
+
+.arch-btn--outline-dark:hover .arch-btn__main,
+.arch-btn--outline-dark:focus-visible .arch-btn__main {
+  color: var(--navy-dark);
+  border-color: var(--gold);
+}
+
+.arch-btn--outline-dark:hover .arch-btn__tile,
+.arch-btn--outline-dark:focus-visible .arch-btn__tile {
+  background-color: var(--gold-hover);
+}
+
+/* Variant: Solid Deep Navy CTA (Callback Form Submit, Mobile Menu CTA) */
+.arch-btn--solid .arch-btn__main {
+  background-color: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--navy);
+}
+
+.arch-btn--solid .arch-btn__main::before {
+  background-color: var(--navy-light);
+}
+
+.arch-btn--solid .arch-btn__tile {
+  background-color: var(--navy);
+  color: var(--gold);
+}
+
+.arch-btn--solid:hover .arch-btn__main,
+.arch-btn--solid:focus-visible .arch-btn__main {
+  color: var(--white);
+  border-color: var(--navy-light);
+}
+
+.arch-btn--solid:hover .arch-btn__tile,
+.arch-btn--solid:focus-visible .arch-btn__tile {
+  background-color: var(--navy-dark);
+}
+
+.arch-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.arch-btn:disabled:hover .arch-btn__main::before {
+  transform: scaleX(0);
+}
+
+.arch-btn:disabled:hover .arch-btn__tile svg {
+  transform: none;
+}
+
+/* ==========================================================================
+   00. Fixed Transparent-to-Frosted Auto-Hide Header
+   ========================================================================== */
+.arch-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 360ms var(--ease-editorial),
+    border-color 360ms var(--ease-editorial),
+    padding 320ms var(--ease-editorial),
+    transform 420ms var(--ease-editorial),
+    color 320ms var(--ease-editorial);
+}
+
+.arch-header.is-light {
+  background-color: transparent;
+  color: var(--white);
+}
+
+.arch-header.is-solid {
+  background-color: rgba(247, 245, 239, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--hair);
+  color: var(--navy);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.arch-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+.arch-header__grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .arch-header__grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.arch-nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--f-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  color: inherit;
+  text-decoration: none;
+}
+
+.arch-nav-link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 1px;
-  background-color: currentColor;
-  opacity: 0.3;
-  transition: opacity 200ms ease, background-color 200ms ease;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-editorial);
 }
 
-.editorial-link:hover::after {
-  opacity: 1;
+.arch-header.is-solid .arch-nav-link::after {
   background-color: var(--gold-text);
 }
 
-/* Editorial service cell (hairline ledger — no SaaS card shadows or hover bounce) */
-.service-cell {
+.arch-nav-link:hover::after,
+.arch-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Header Brand Lockup adapts cleanly between transparent-on-dark and frosted-on-cream */
+.arch-brand-divider {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(210, 179, 117, 0.45);
+  transition: background-color 320ms ease;
+}
+
+.arch-header.is-solid .arch-brand-divider {
+  background-color: rgba(21, 47, 70, 0.16);
+}
+
+.arch-brand-sub {
+  color: rgba(247, 245, 239, 0.78);
+  transition: color 320ms ease;
+}
+
+.arch-header.is-solid .arch-brand-sub {
+  color: var(--ink-muted);
+}
+
+/* Header CTA adapts to Deep Navy button when header transitions onto Warm Cream */
+.arch-header.is-solid .arch-header-cta .arch-btn__main {
+  background-color: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.arch-header.is-solid .arch-header-cta .arch-btn__main::before {
+  background-color: var(--navy-light);
+}
+
+.arch-header.is-solid .arch-header-cta .arch-btn__tile {
+  background-color: var(--navy);
+  color: var(--gold);
+}
+
+.arch-header.is-solid .arch-header-cta:hover .arch-btn__main,
+.arch-header.is-solid .arch-header-cta:focus-visible .arch-btn__main {
+  color: var(--white);
+  border-color: var(--navy-light);
+}
+
+.arch-header.is-solid .arch-header-cta:hover .arch-btn__tile,
+.arch-header.is-solid .arch-header-cta:focus-visible .arch-btn__tile {
+  background-color: var(--navy-dark);
+}
+
+/* ==========================================================================
+   01. Full-Bleed Architectural Hero Section (Deep Navy Atmospheric Veil)
+   ========================================================================== */
+.arch-hero {
   position: relative;
-  background-color: transparent;
-  transition: background-color 240ms ease;
-}
-
-.service-cell::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--gold-text);
-  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-cell:hover,
-.service-cell:focus-visible {
-  background-color: rgba(255, 255, 255, 0.85);
-}
-
-.service-cell:hover::before,
-.service-cell:focus-visible::before {
-  width: 100%;
-}
-
-/* Quiet, dignified studio frame for portrait placeholders (zero developer copy) */
-.portrait-mat {
-  background: linear-gradient(160deg, #EFECE3 0%, #E3DDD0 100%);
-  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background-color: var(--navy-dark);
+  color: var(--white);
   overflow: hidden;
 }
 
-.portrait-mat::after {
+@media (min-width: 1024px) {
+  .arch-hero {
+    min-height: clamp(700px, 100svh, 940px);
+  }
+}
+
+.arch-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.arch-hero__bg {
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(0.42) contrast(1.04) brightness(0.75);
+  transform: scale(1.08);
+  transition: transform 2.4s var(--ease-editorial);
+  will-change: transform;
+}
+
+.arch-hero.is-ready .arch-hero__bg {
+  transform: scale(1);
+}
+
+/* Dual-layer Deep Navy gradient veil honoring #0E2233 / #152F46 */
+.arch-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14, 34, 51, 0.84) 0%, rgba(21, 47, 70, 0.76) 55%, rgba(14, 34, 51, 0.90) 100%);
+}
+
+@media (min-width: 1024px) {
+  .arch-hero__veil {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(14, 34, 51, 0.92) 0%,
+        rgba(21, 47, 70, 0.80) 42%,
+        rgba(21, 47, 70, 0.42) 76%,
+        rgba(14, 34, 51, 0.34) 100%
+      ),
+      linear-gradient(180deg, rgba(14, 34, 51, 0.42) 0%, transparent 26%, transparent 62%, rgba(14, 34, 51, 0.62) 100%);
+  }
+}
+
+.arch-hero__inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-top: 108px;
+  padding-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .arch-hero__inner {
+    padding-top: 120px;
+    padding-bottom: 72px;
+  }
+}
+
+.arch-hero__main {
+  position: relative;
+  z-index: 12;
+  max-width: 580px;
+}
+
+@media (min-width: 1024px) {
+  .arch-hero__main {
+    max-width: 52%;
+  }
+}
+
+.arch-hero__copy-shadow {
+  text-shadow: 0 2px 12px rgba(14, 34, 51, 0.65);
+}
+
+/* Hero inline call link */
+.arch-call-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--f-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--white);
+  padding: 6px 0;
+  text-decoration: none;
+  transition: color 240ms ease;
+}
+
+.arch-call-link::after {
   content: "";
   position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(139, 106, 40, 0.22);
-  border-radius: inherit;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: rgba(210, 179, 117, 0.45);
+  transition: background-color 240ms ease;
+}
+
+.arch-call-link:hover,
+.arch-call-link:focus-visible {
+  color: var(--gold);
+}
+
+.arch-call-link:hover::after,
+.arch-call-link:focus-visible::after {
+  background-color: var(--gold);
+}
+
+/* Desktop Right Cutout Portrait + Overlapping Crisp White Namecard */
+.arch-hero__dport {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .arch-hero__dport {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    position: absolute;
+    right: clamp(24px, 4.5vw, 80px);
+    bottom: 0;
+    z-index: 11;
+    height: calc(100% - 102px);
+    max-height: 790px;
+    pointer-events: none;
+  }
+}
+
+.arch-hero__portrait-slot {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.arch-hero__cutout {
+  height: 100%;
+  width: auto;
+  max-width: 44vw;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 25px 35px rgba(8, 20, 32, 0.52));
+  user-select: none;
+}
+
+/* If user later drops a non-cutout studio photo into config.js, frame it cleanly */
+.arch-hero__custom-photo {
+  height: 82%;
+  width: 390px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid rgba(210, 179, 117, 0.30);
+  box-shadow: 0 28px 56px rgba(8, 20, 32, 0.48);
+}
+
+.arch-namecard {
+  position: absolute;
+  left: -48px;
+  bottom: 64px;
+  z-index: 14;
+  min-width: 288px;
+  max-width: 340px;
+  background-color: var(--white);
+  color: var(--navy);
+  border-left: 3px solid var(--gold);
+  padding: 20px 24px;
+  box-shadow: 0 20px 40px rgba(8, 20, 32, 0.38);
+  pointer-events: auto;
+}
+
+.arch-namecard__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.arch-namecard__rule {
+  height: 1px;
+  background-color: var(--hair);
+  margin: 12px 0;
+}
+
+.arch-namecard__meta {
+  font-family: var(--f-sans);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* Mobile Hero Cutout + Namecard */
+.arch-hero__mport {
+  position: relative;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .arch-hero__mport {
+    display: none;
+  }
+}
+
+.arch-hero__mport-img {
+  width: min(310px, 82vw);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 28px rgba(8, 20, 32, 0.48));
+}
+
+.arch-namecard--mobile {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  margin-top: -28px;
+  margin-bottom: 36px;
+  width: 100%;
+  max-width: 340px;
+  min-width: 0;
+  box-shadow: 0 12px 26px rgba(8, 20, 32, 0.28);
+}
+
+/* ==========================================================================
+   02. Credibility Architectural Bar (Original Deep Navy + Gold Ledger)
+   ========================================================================== */
+.arch-cred-bar {
+  background-color: var(--navy);
+  color: var(--white);
+  border-top: 1px solid rgba(210, 179, 117, 0.28);
+  border-bottom: 1px solid rgba(210, 179, 117, 0.28);
+}
+
+.arch-cred-item {
+  padding: 28px 20px;
+}
+
+@media (min-width: 768px) {
+  .arch-cred-item {
+    padding: 34px 28px;
+  }
+}
+
+/* ==========================================================================
+   03. About Section — Text Left, Editorial Solid-Cream Framed Photo Right
+   ========================================================================== */
+.surface-ivory-white {
+  background-color: #FAF9F6;
+  color: var(--ink);
+}
+
+.arch-about-rule {
+  width: 44px;
+  height: 1px;
+  background-color: var(--gold);
+}
+
+.arch-about-lead {
+  font-family: var(--f-sans);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--gold-text);
+}
+
+@media (min-width: 768px) {
+  .arch-about-lead {
+    font-size: 1.32rem;
+  }
+}
+
+.arch-photo-frame {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+}
+
+/* Solid warm-cream architectural backdrop block offset behind top-right of photo */
+.arch-photo-frame::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  bottom: 28px;
+  left: 24px;
+  background-color: #EFEAE0;
   pointer-events: none;
+  z-index: 0;
 }
 
-.portrait-mat-circle::after {
-  inset: 6px;
+@media (min-width: 768px) {
+  .arch-photo-frame::before {
+    top: -28px;
+    right: -28px;
+    bottom: 36px;
+    left: 32px;
+  }
 }
 
-/* Understated scroll reveal (calm fade, minimal travel) */
+.arch-photo-frame__img-wrap {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1050 / 1320;
+  overflow: hidden;
+  background-color: var(--cream-deep);
+  box-shadow: 0 24px 52px -28px rgba(14, 34, 51, 0.28);
+}
+
+.arch-photo-frame__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.arch-photo-frame:hover .arch-photo-frame__img-wrap img {
+  transform: scale(1.025);
+}
+
+.arch-photo-frame__card {
+  position: relative;
+  z-index: 2;
+  margin-top: -24px;
+  margin-left: auto;
+  margin-right: 0;
+  max-width: 88%;
+  background-color: #FAF8F3;
+  border: 1px solid rgba(21, 47, 70, 0.08);
+  padding: 18px 22px;
+  box-shadow: 0 18px 40px -16px rgba(14, 34, 51, 0.22);
+}
+
+@media (min-width: 768px) {
+  .arch-photo-frame__card {
+    position: absolute;
+    right: -16px;
+    bottom: 20px;
+    margin-top: 0;
+    max-width: 268px;
+  }
+}
+
+/* ==========================================================================
+   04. How I Can Help — Warm Cream Ground + Elevated White 2x2 Quadrant Grid
+   ========================================================================== */
+.arch-sec--services {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+@media (min-width: 1024px) {
+  .arch-sec--services {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+.arch-eyebrow-bar {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  background-color: var(--gold-text);
+  flex-shrink: 0;
+}
+
+.arch-cta-solid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 3.4rem;
+  padding: 0.9rem 1.85rem;
+  background-color: var(--navy);
+  color: var(--white);
+  font-family: var(--f-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color 280ms var(--ease-editorial), color 280ms ease;
+}
+
+.arch-cta-solid svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.arch-cta-solid:hover,
+.arch-cta-solid:focus-visible {
+  background-color: var(--navy-light);
+}
+
+.arch-cta-solid:hover svg,
+.arch-cta-solid:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.arch-services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background-color: rgba(21, 47, 70, 0.10);
+  border: 1px solid rgba(21, 47, 70, 0.09);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 28px 60px -26px rgba(14, 34, 51, 0.18);
+}
+
+@media (min-width: 640px) {
+  .arch-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.arch-service-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  min-height: 224px;
+  padding: 34px 30px;
+  background-color: var(--white);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 260ms ease;
+}
+
+@media (min-width: 1024px) {
+  .arch-service-tile {
+    min-height: 248px;
+    padding: 42px 42px 38px;
+  }
+}
+
+.arch-service-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--gold);
+  transition: width 360ms var(--ease-editorial);
+}
+
+.arch-service-tile:hover,
+.arch-service-tile:focus-visible {
+  background-color: #FCFBF8;
+}
+
+.arch-service-tile:hover::before,
+.arch-service-tile:focus-visible::before {
+  width: 100%;
+}
+
+.arch-service-tile__num {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 2.75rem;
+  line-height: 1;
+  color: #9A7D43;
+  letter-spacing: 0.03em;
+}
+
+.arch-service-tile__title {
+  margin-top: 22px;
+  font-family: var(--f-sans);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--navy);
+  transition: color 240ms ease;
+}
+
+.arch-service-tile__desc {
+  margin-top: 10px;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.arch-service-tile__action {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--navy);
+  transition: color 240ms ease;
+}
+
+.arch-service-tile__action-arrow {
+  display: inline-block;
+  transition: transform 280ms var(--ease-editorial);
+}
+
+.arch-service-tile:hover .arch-service-tile__title,
+.arch-service-tile:focus-visible .arch-service-tile__title,
+.arch-service-tile:hover .arch-service-tile__action,
+.arch-service-tile:focus-visible .arch-service-tile__action {
+  color: var(--gold-text);
+}
+
+.arch-service-tile:hover .arch-service-tile__action-arrow,
+.arch-service-tile:focus-visible .arch-service-tile__action-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   05. Knights of Columbus — Deep Navy Architectural 1px Grid + Hollow Letters
+   ========================================================================== */
+.arch-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--hair-dark);
+  border: 1px solid var(--hair-dark);
+}
+
+@media (min-width: 640px) {
+  .arch-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .arch-pillars-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.arch-pillar-cell {
+  background-color: var(--navy);
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 320ms ease;
+}
+
+.arch-pillar-cell:hover {
+  background-color: var(--navy-dark);
+}
+
+.arch-hollow-letter {
+  font-family: var(--f-display);
+  font-size: 4.5rem;
+  line-height: 0.95;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.90);
+  user-select: none;
+  transition: -webkit-text-stroke-color 320ms ease;
+}
+
+.arch-pillar-cell:hover .arch-hollow-letter {
+  -webkit-text-stroke-color: var(--gold);
+}
+
+.arch-emblem-card {
+  background-color: rgba(14, 34, 51, 0.45);
+  border: 1px solid var(--hair-dark);
+  border-top: 3px solid var(--gold);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   06. Communities Served — Warm Cream Ground + Availability Block + Gallery
+   ========================================================================== */
+.arch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background-color: #EFE9DD;
+  padding: 9px 18px;
+  font-family: var(--f-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.arch-pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold-text);
+  flex-shrink: 0;
+}
+
+.arch-gallery-card {
+  background-color: var(--white);
+  border: 1px solid var(--hair);
+  box-shadow: var(--shadow-soft);
+}
+
+.arch-gallery-card__img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--cream-deep);
+}
+
+.arch-gallery-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.arch-gallery-card:hover .arch-gallery-card__img img {
+  transform: scale(1.035);
+}
+
+/* ==========================================================================
+   07. Contact & Callback — Deep Navy Surface + Gold-Capped Cards
+   ========================================================================== */
+.arch-dark-card {
+  background-color: rgba(14, 34, 51, 0.50);
+  border: 1px solid var(--hair-dark);
+  border-top: 3px solid var(--gold);
+  padding: 28px 24px;
+}
+
+@media (min-width: 640px) {
+  .arch-dark-card {
+    padding: 36px 36px;
+  }
+}
+
+.arch-form-card {
+  background-color: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-top: 3px solid var(--gold);
+  padding: 28px 24px;
+  box-shadow: 0 30px 70px -25px rgba(8, 20, 32, 0.50);
+}
+
+@media (min-width: 640px) {
+  .arch-form-card {
+    padding: 44px 44px;
+  }
+}
+
+.arch-input {
+  width: 100%;
+  border-radius: 0;
+  border: 1px solid rgba(21, 47, 70, 0.20);
+  background-color: rgba(247, 245, 239, 0.55);
+  padding: 13px 14px;
+  font-family: var(--f-sans);
+  font-size: 0.9375rem;
+  color: var(--ink);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.arch-input::placeholder {
+  color: rgba(82, 97, 110, 0.65);
+}
+
+.arch-input:focus {
+  outline: none;
+  background-color: var(--white);
+  border-color: var(--navy);
+}
+
+select.arch-input {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Editorial Scroll Reveal Choreography
+   ========================================================================== */
 .js-enabled .reveal {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 550ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+  transition: opacity 700ms var(--ease-editorial), transform 750ms var(--ease-editorial);
 }
 
 .js-enabled .reveal.is-visible {
@@ -136,39 +1337,56 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
+.js-enabled .hero-stagger {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 720ms var(--ease-editorial), transform 760ms var(--ease-editorial);
+}
+
+.js-enabled .arch-hero.is-ready .hero-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-delay-1 { transition-delay: 80ms; }
+.hero-delay-2 { transition-delay: 180ms; }
+.hero-delay-3 { transition-delay: 300ms; }
+.hero-delay-4 { transition-delay: 420ms; }
+.hero-delay-5 { transition-delay: 520ms; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .js-enabled .reveal {
+  .arch-hero__bg {
+    transform: none !important;
+    transition: none;
+  }
+  .js-enabled .reveal,
+  .js-enabled .hero-stagger {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .service-cell,
-  .service-cell::before {
+  .arch-btn__main::before,
+  .arch-btn__tile svg,
+  .arch-service-tile,
+  .arch-service-tile::before,
+  .arch-cta-solid svg,
+  .arch-header {
     transition: none;
   }
 }
 
-/* Sticky mobile bottom bar safe-area support */
+/* ==========================================================================
+   Sticky Mobile Contact Bar & Accessible Modals
+   ========================================================================== */
 .mobile-sticky-bar {
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-shadow: 0 -6px 24px rgba(14, 34, 51, 0.28);
+  box-shadow: 0 -8px 28px rgba(14, 34, 51, 0.35);
 }
 
-/* Custom subtle select chevron */
-.custom-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2352616E' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.9rem center;
-  background-size: 0.95rem;
-  padding-right: 2.5rem;
-}
-
-/* Modal backdrop */
 dialog::backdrop {
-  background: rgba(14, 34, 51, 0.68);
-  backdrop-filter: blur(2px);
+  background: rgba(14, 34, 51, 0.72);
+  backdrop-filter: blur(3px);
 }
