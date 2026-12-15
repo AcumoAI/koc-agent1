@@ -418,7 +418,76 @@
   });
 
   // -------------------------------------------------------------------------
-  // 8. Subtle Scroll Reveal (IntersectionObserver)
+  // 8. Senior-Friendly Text Size Toggle (Normal / Larger +)
+  // -------------------------------------------------------------------------
+  const textScaleButtons = document.querySelectorAll("[data-text-scale]");
+
+  function applyTextScale(scale) {
+    const isLarge = scale === "large";
+    document.documentElement.classList.toggle("text-scale-large", isLarge);
+    textScaleButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-text-scale") === (isLarge ? "large" : "normal");
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    try {
+      localStorage.setItem("vj_text_scale", isLarge ? "large" : "normal");
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
+  if (textScaleButtons.length) {
+    let savedScale = "normal";
+    try {
+      savedScale = localStorage.getItem("vj_text_scale") || "normal";
+    } catch {
+      savedScale = "normal";
+    }
+    applyTextScale(savedScale);
+
+    textScaleButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTextScale(btn.getAttribute("data-text-scale") || "normal");
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 9. Active Navigation Section Indicator (Clear Wayfinding While Scrolling)
+  // -------------------------------------------------------------------------
+  const navLinks = Array.from(document.querySelectorAll(".kofc-nav-link[href^='#']"));
+  if ("IntersectionObserver" in window && navLinks.length) {
+    const sectionMap = navLinks
+      .map((link) => {
+        const id = link.getAttribute("href").slice(1);
+        const section = document.getElementById(id);
+        return section ? { id, link, section } : null;
+      })
+      .filter(Boolean);
+
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          sectionMap.forEach(({ id, link }) => {
+            const isMatch = id === entry.target.id;
+            link.classList.toggle("is-active", isMatch);
+            if (isMatch) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+    );
+
+    sectionMap.forEach(({ section }) => navObserver.observe(section));
+  }
+
+  // -------------------------------------------------------------------------
+  // 10. Subtle Scroll Reveal (IntersectionObserver)
   // -------------------------------------------------------------------------
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && reveals.length) {
