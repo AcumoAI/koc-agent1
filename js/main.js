@@ -295,12 +295,12 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const fullName = form.fullName.value.trim();
-      const email = form.email.value.trim();
-      const phone = form.phone.value.trim();
-      const topic = form.topic.value.trim();
-      const message = form.message.value.trim();
-      const consent = form.consent.checked;
+      const fullName = form.fullName ? form.fullName.value.trim() : "";
+      const email = form.email ? form.email.value.trim() : "";
+      const phone = form.phone ? form.phone.value.trim() : "";
+      const topic = form.topic ? form.topic.value.trim() : "";
+      const message = form.message ? form.message.value.trim() : "";
+      const consent = form.consent ? form.consent.checked : false;
       const website = form.website ? form.website.value.trim() : "";
 
       if (fullName.length < 2) {
