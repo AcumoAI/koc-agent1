@@ -164,9 +164,20 @@ textarea:focus-visible {
   border-bottom-color: #6BB8D8;
 }
 
-/* Clean white hero canvas matching kofc.ab.ca */
+/* Bright, full-bleed Alberta parish hero backdrop with high-contrast wash */
 .kofc-hero {
-  background-color: var(--kofc-white);
+  background-color: var(--kofc-tint);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(241, 247, 250, 0.92) 0%,
+      rgba(237, 244, 248, 0.80) 48%,
+      rgba(229, 240, 246, 0.68) 100%
+    ),
+    url("../assets/images/hero-bg-light.jpg");
+  background-size: cover;
+  background-position: center 44%;
+  background-repeat: no-repeat;
   color: var(--kofc-ink);
 }
 
