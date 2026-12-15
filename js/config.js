@@ -41,10 +41,10 @@ window.SITE_CONFIG = {
    * (e.g. "assets/images/valence-headshot.jpg").
    */
   photos: {
-    headshot: "",
+    headshot: "assets/images/valence-headshot.webp",
     headshotAlt: "Valence Joseph, Knights of Columbus Field Agent",
-    familyOrCommunity: "",
-    familyOrCommunityAlt: "Valence Joseph with family and local parish community",
+    familyOrCommunity: "assets/images/valence-community-collage.webp",
+    familyOrCommunityAlt: "Photo collage of Valence Joseph with family, Knights of Columbus council members, and local parish community",
   },
 
   /**

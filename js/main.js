@@ -137,6 +137,8 @@
       ["headshot-mobile", "headshot-desktop"].forEach((slot) => {
         const el = document.querySelector(`[data-photo-slot="${slot}"]`);
         if (!el) return;
+        const existingImg = el.querySelector("img");
+        if (existingImg && existingImg.getAttribute("src") === photos.headshot) return;
         el.classList.remove("portrait-mat", "portrait-mat-circle");
         el.innerHTML = `<img src="${photos.headshot}" alt="${photos.headshotAlt || agent.fullName}" class="h-full w-full object-cover object-top" />`;
       });
@@ -145,8 +147,11 @@
     if (photos.familyOrCommunity) {
       const el = document.querySelector('[data-photo-slot="family"]');
       if (el) {
-        el.classList.remove("portrait-mat");
-        el.innerHTML = `<img src="${photos.familyOrCommunity}" alt="${photos.familyOrCommunityAlt || "Valence Joseph with family and community"}" class="h-full w-full object-cover" />`;
+        const existingImg = el.querySelector("img");
+        if (!existingImg || existingImg.getAttribute("src") !== photos.familyOrCommunity) {
+          el.classList.remove("portrait-mat");
+          el.innerHTML = `<img src="${photos.familyOrCommunity}" alt="${photos.familyOrCommunityAlt || "Valence Joseph with family and community"}" class="h-full w-full object-cover" />`;
+        }
       }
     }
   }
