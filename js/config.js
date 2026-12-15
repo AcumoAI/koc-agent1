@@ -18,9 +18,9 @@ window.SITE_CONFIG = {
     country: "Canada",
     domain: "https://valencejoseph.ca",
 
-    // Contact placeholders — replace with Valence's confirmed business details
-    phoneDisplay: "(780) 555-0194", // Placeholder direct business number
-    phoneHref: "+17805550194",      // E.164 format for tel: and vCard
+    // Contact details
+    phoneDisplay: "(587) 839-3256",
+    phoneHref: "+15878393256",      // E.164 format for tel: and vCard
     email: "Valence.Joseph@kofc.org",
 
     // Approved scheduling calendar URL (e.g. Calendly / Microsoft Bookings)

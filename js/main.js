@@ -229,7 +229,7 @@
       `FN:${agent.fullName || "Valence Joseph"}`,
       `ORG:Knights of Columbus;${agent.agency || "Bouvier Agency"}`,
       `TITLE:${agent.title || "Knights of Columbus Field Agent"}`,
-      `TEL;TYPE=WORK,VOICE:${agent.phoneHref || "+17805550194"}`,
+      `TEL;TYPE=WORK,VOICE:${agent.phoneHref || "+15878393256"}`,
       `EMAIL;TYPE=PREF,INTERNET:${agent.email || "Valence.Joseph@kofc.org"}`,
       `URL:${agent.domain || "https://valencejoseph.ca"}`,
       `ADR;TYPE=WORK:;;${agent.serviceAreas || "Edmonton, Bonnyville & Cold Lake"};;AB;;Canada`,
