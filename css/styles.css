@@ -1,174 +1,354 @@
 /* ==========================================================================
-   Valence Joseph — Editorial Styles & Architectural Refinements
-   Palette:
-     Deep Navy:     #152F46
-     Navy Dark:     #0E2233
-     Muted Gold:    #D2B375 (dark backgrounds, accents, primary gold button)
-     Antique Gold:  #8B6A28 (accessible WCAG AA eyebrows & accents on light bg)
-     Warm Cream:    #F7F5EF (warm paper ground)
-     Pure White:    #FFFFFF
+   Valence Joseph — Senior-Friendly Knights of Columbus Alberta Theme
+   Based on the official Knights of Columbus AB & NWT theme (kofc.ab.ca):
+     Primary Teal-Blue  : #226E93 (headings, accents)
+     Deep Teal-Blue     : #1E6C93 (buttons, full-width section header bands)
+     Dark Teal Hover    : #155270 (button hover, high-contrast headings on tint)
+     Link Teal          : #006580 (underlined links, hover #004A5E)
+     Soft Teal Tint     : #EAF2F6 (gentle callout band, border #B8D2DF)
+     Light Gray         : #F2F2F2 (alternating bands & footer, border #CCCCCC)
+     Pure White         : #FFFFFF (main canvas & cards)
+     Charcoal Ink       : #212121 (primary text, top bar & copyright bar)
+     Secondary Ink      : #4A4A4A (high-contrast secondary captions/subtext)
+     KofC Gold Accent   : #D4A12A (subtle decorative stripe echoing the emblem)
+   Typography:
+     Headings : Merriweather (sturdy, warm, easy-to-read serif)
+     Body/UI  : Lato (official kofc.ab.ca sans-serif, 18px base, 400 & 700)
+   Theme Balance (matching kofc.ab.ca):
+     - Majority of page sections are plain white (#FFFFFF) with crisp #CCCCCC
+       hairline dividers; the #1E6C93 / #226E93 teal-blue is reserved for
+       headings, buttons, underlined links, and slim section divider bars.
+     - Charcoal (#212121) sticky navigation bar (matching kofc.ab.ca).
+     - Light gray (#F2F2F2) 3-column footer and subtle card accents.
+   Accessibility:
+     - 18px base body text, 1.65+ line-height, WCAG AA/AAA contrast
+     - Large 50px+ buttons and form fields, clear 2px input borders
+     - Underlined links throughout so clickable items are unmistakable
+     - No scroll-hide animations or faint opacity transitions
    ========================================================================== */
 
 :root {
-  --navy: #152F46;
-  --navy-dark: #0E2233;
-  --gold: #D2B375;
-  --gold-hover: #C4A260;
-  --gold-text: #8B6A28;
-  --cream: #F7F5EF;
-  --cream-deep: #ECE7DB;
-  --ink: #1E2B37;
-  --ink-muted: #52616E;
+  --kofc-teal: #226E93;
+  --kofc-teal-deep: #1E6C93;
+  --kofc-teal-dark: #155270;
+  --kofc-link: #006580;
+  --kofc-link-hover: #004A5E;
+  --kofc-tint: #EAF2F6;
+  --kofc-tint-border: #B8D2DF;
+  --kofc-gold: #D4A12A;
+  --kofc-gray: #F2F2F2;
+  --kofc-border: #CCCCCC;
+  --kofc-ink: #212121;
+  --kofc-muted: #4A4A4A;
+  --kofc-white: #FFFFFF;
 }
 
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
 }
 
 body {
-  background-color: var(--cream);
-  color: var(--ink);
-  font-family: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--kofc-white);
+  color: var(--kofc-ink);
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 1.125rem; /* 18px comfortable default for older readers */
+  line-height: 1.65;
+  overflow-x: hidden;
 }
 
-/* Reserve space for fixed mobile contact bar inside dark footer so no light seam shows */
+/* Reserve space for fixed mobile contact bar at the bottom of the footer */
 @media (max-width: 767px) {
   footer {
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
-/* Accessible focus ring across light and dark surfaces */
+/* Strong, unmistakable keyboard focus outlines */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 3px solid var(--kofc-gold);
   outline-offset: 2px;
 }
 
-/* Editorial underline link with subtle hover slide */
-.editorial-link {
-  position: relative;
+/* Clear underlined inline links (matches kofc.ab.ca style) */
+.kofc-link {
+  color: var(--kofc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  font-weight: 700;
+  transition: color 150ms ease;
+}
+
+.kofc-link:hover,
+.kofc-link:focus-visible {
+  color: var(--kofc-link-hover);
+}
+
+/* Large, crisp, unmistakable buttons (50px–54px minimum height) */
+.kofc-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 3px;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
-.editorial-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: currentColor;
-  opacity: 0.3;
-  transition: opacity 200ms ease, background-color 200ms ease;
+.kofc-btn--compact {
+  min-height: 46px;
+  padding: 0.6rem 1.35rem;
+  font-size: 1rem;
 }
 
-.editorial-link:hover::after {
-  opacity: 1;
-  background-color: var(--gold-text);
+.kofc-btn-primary {
+  background-color: var(--kofc-teal-deep);
+  border: 2px solid var(--kofc-teal-deep);
+  color: var(--kofc-white);
 }
 
-/* Editorial service cell (hairline ledger — no SaaS card shadows or hover bounce) */
-.service-cell {
-  position: relative;
-  background-color: transparent;
-  transition: background-color 240ms ease;
+.kofc-btn-primary:hover,
+.kofc-btn-primary:focus-visible {
+  background-color: var(--kofc-teal-dark);
+  border-color: var(--kofc-teal-dark);
+  color: var(--kofc-white);
 }
 
-.service-cell::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--gold-text);
-  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+.kofc-btn-outline {
+  background-color: var(--kofc-white);
+  border: 2px solid var(--kofc-teal-deep);
+  color: var(--kofc-teal-dark);
 }
 
-.service-cell:hover,
-.service-cell:focus-visible {
-  background-color: rgba(255, 255, 255, 0.85);
+.kofc-btn-outline:hover,
+.kofc-btn-outline:focus-visible {
+  background-color: var(--kofc-tint);
+  border-color: var(--kofc-teal-dark);
+  color: var(--kofc-teal-dark);
 }
 
-.service-cell:hover::before,
-.service-cell:focus-visible::before {
+.kofc-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Header navigation links (crisp white on #212121 charcoal kofc.ab.ca bar) */
+.kofc-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.4rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--kofc-white);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.kofc-nav-link:hover,
+.kofc-nav-link:focus-visible {
+  color: #8FD0EC;
+  border-bottom-color: #6BB8D8;
+}
+
+/* Clean white hero canvas matching kofc.ab.ca */
+.kofc-hero {
+  background-color: var(--kofc-white);
+  color: var(--kofc-ink);
+}
+
+/* Service card:
+   - Mobile (< 768px): clean 2x2 kofc.ab.ca photo tile + centered underlined teal link
+   - Tablet/Desktop (>= 768px): crisp bordered card with unmistakable action footer */
+.kofc-service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   width: 100%;
+  padding: 0;
+  text-align: center;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-/* Quiet, dignified studio frame for portrait placeholders (zero developer copy) */
-.portrait-mat {
-  background: linear-gradient(160deg, #EFECE3 0%, #E3DDD0 100%);
-  position: relative;
+.kofc-service-card:focus-visible {
+  outline-offset: 4px;
+}
+
+.kofc-service-card__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  background-color: var(--kofc-gray);
 }
 
-.portrait-mat::after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(139, 106, 40, 0.22);
-  border-radius: inherit;
-  pointer-events: none;
+.kofc-service-card__body {
+  width: 100%;
+  padding: 0.75rem 0.125rem 0;
 }
 
-.portrait-mat-circle::after {
-  inset: 6px;
+.kofc-service-card__title {
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 1.0625rem; /* 17px comfortable mobile tap label */
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--kofc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-wrap: balance;
+  transition: color 150ms ease;
 }
 
-/* Understated scroll reveal (calm fade, minimal travel) */
-.js-enabled .reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 550ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+.kofc-service-card:hover .kofc-service-card__title,
+.kofc-service-card:focus-visible .kofc-service-card__title {
+  color: var(--kofc-link-hover);
 }
 
-.js-enabled .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.kofc-service-card__cta {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.9rem 1.75rem;
+  background-color: var(--kofc-gray);
+  border-top: 1px solid var(--kofc-border);
+  color: var(--kofc-link);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+@media (min-width: 768px) {
+  .kofc-service-card {
+    align-items: stretch;
+    justify-content: space-between;
+    text-align: left;
+    background-color: var(--kofc-white);
+    border: 1px solid var(--kofc-border);
+    border-top: 3px solid var(--kofc-teal-deep);
+    border-radius: 4px;
+  }
+
+  .kofc-service-card:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .kofc-service-card__thumb {
+    display: none;
+  }
+
+  .kofc-service-card__body {
+    padding: 1.75rem;
+  }
+
+  .kofc-service-card__title {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--kofc-teal);
+    text-decoration: none;
+    text-wrap: normal;
+  }
+
+  .kofc-service-card:hover,
+  .kofc-service-card:focus-visible {
+    border-color: var(--kofc-teal-deep);
+    box-shadow: 0 6px 20px rgba(30, 108, 147, 0.12);
+  }
+
+  .kofc-service-card:hover .kofc-service-card__title,
+  .kofc-service-card:focus-visible .kofc-service-card__title {
+    color: var(--kofc-teal-dark);
+  }
+
+  .kofc-service-card__cta {
+    display: flex;
+  }
+
+  .kofc-service-card:hover .kofc-service-card__cta,
+  .kofc-service-card:focus-visible .kofc-service-card__cta {
+    background-color: var(--kofc-teal-deep);
+    color: var(--kofc-white);
+  }
+}
+
+@media (min-width: 1024px) {
+  .kofc-service-card__body {
+    padding: 2rem;
+  }
+}
+
+/* Large, high-contrast accessible form controls */
+.kofc-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.7rem 0.95rem;
+  background-color: var(--kofc-white);
+  border: 2px solid #768896;
+  border-radius: 4px;
+  font-family: "Lato", Arial, Helvetica, sans-serif;
+  font-size: 1.0625rem; /* 17px */
+  color: var(--kofc-ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.kofc-input::placeholder {
+  color: #5C6B75;
+}
+
+.kofc-input:focus {
+  outline: none;
+  border-color: var(--kofc-teal-deep);
+  box-shadow: 0 0 0 3px rgba(30, 108, 147, 0.22);
+}
+
+select.kofc-input {
+  cursor: pointer;
+}
+
+/* Sticky mobile bottom bar safe-area support */
+.mobile-sticky-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Accessible dialog modal backdrop */
+dialog::backdrop {
+  background: rgba(33, 33, 33, 0.72);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .js-enabled .reveal {
-    opacity: 1;
-    transform: none;
+  .kofc-btn,
+  .kofc-link,
+  .kofc-nav-link,
+  .kofc-service-card,
+  .kofc-service-card__title,
+  .kofc-service-card__thumb img,
+  .kofc-service-card__cta,
+  .kofc-input {
     transition: none;
   }
-  .service-cell,
-  .service-cell::before {
-    transition: none;
-  }
-}
-
-/* Sticky mobile bottom bar safe-area support */
-.mobile-sticky-bar {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-shadow: 0 -6px 24px rgba(14, 34, 51, 0.28);
-}
-
-/* Custom subtle select chevron */
-.custom-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2352616E' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.9rem center;
-  background-size: 0.95rem;
-  padding-right: 2.5rem;
-}
-
-/* Modal backdrop */
-dialog::backdrop {
-  background: rgba(14, 34, 51, 0.68);
-  backdrop-filter: blur(2px);
 }
