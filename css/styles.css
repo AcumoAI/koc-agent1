@@ -1,1328 +1,423 @@
 /* ==========================================================================
-   Valence Joseph — Architectural Editorial Design System
-   Original Brand Color Scheme (Knights of Columbus Heritage Palette):
-     Deep Navy      : #152F46 (primary dark surface, headings, primary buttons)
-     Navy Dark      : #0E2233 (deep footer, mobile sticky bar, text on gold)
-     Navy Light     : #1D3E5B (navy hover / elevated accents)
-     Muted Gold     : #D2B375 (dark-surface accents, accent bars, gold CTAs)
-     Gold Hover     : #C4A260 (gold hover states)
-     Antique Gold   : #8B6A28 (WCAG AA gold eyebrows, numbers & borders on light)
-     Warm Cream     : #F7F5EF (warm editorial paper ground)
-     Cream Deep     : #ECE7DB (secondary warm stone/cream surface)
-     Pure White     : #FFFFFF (clean light surfaces & stationery cards)
-     Ink / Muted    : #1E2B37 / #52616E
-   Typography:
-     Display : Italiana (uppercase hairline editorial serif)
-     Body/UI : Inter Tight (crisp neo-grotesk, weights 300–700)
-     Quote   : Cormorant Garamond (italic editorial serif)
+   Valence Joseph — Knights of Columbus Alberta (kofc.ab.ca) Solid Brand Theme
+   Senior-First Accessible Typography & Streamlined Navigation Edition
+
+   Extracted from live https://www.kofc.ab.ca/ (solid colors only, no gradients,
+   ~80% bright white balance, zero gold UI chrome):
+     Main Canvas          : #FFFFFF (pure white across page & cards)
+     Primary Steel-Teal   : #1E6C93 (slim section header bars & primary buttons)
+     Dark Steel Hover     : #155270 (button hover & high-contrast accents)
+     Heading Cerulean     : #226E93 (H1, H2, card titles on white)
+     Link Petrol Teal     : #006580 (underlined links, hover #004A5E)
+     Nav Sky Blue         : #49AAD4 (active & hover accent on dark sticky bar)
+     Soft Blue Tint       : #EAF2F6 (gentle callouts & icon tiles, border #B8D2DF)
+     Light Neutral Gray   : #F0F0F0 (footer, subtle trust box, card CTA bar)
+     Divider Gray         : #E0E0E0 (crisp 1px dividers & card outlines)
+     Charcoal Ink & Bar   : #212121 (sticky header, primary text, headings in footer)
+     Secondary Slate Ink  : #515151 (captions & secondary labels)
+     Form Border Gray     : #595959 (high-contrast 2px input outlines)
+
+   Senior-Friendly Typography:
+     Headings : Merriweather (tall x-height, warm, sturdy serif)
+     Body/UI  : Atkinson Hyperlegible (designed by Braille Institute for older
+                adults & low-vision clarity — distinct letterforms I/l/1, O/0)
+     Scale    : 19px–20px comfortable default body text, 1.72 line-height,
+                no text below 16px, optional "Larger +" toggle (scales via rem)
    ========================================================================== */
 
 :root {
-  --navy: #152F46;
-  --navy-dark: #0E2233;
-  --navy-light: #1D3E5B;
-  --gold: #D2B375;
-  --gold-hover: #C4A260;
-  --gold-text: #8B6A28;
-  --cream: #F7F5EF;
-  --cream-deep: #ECE7DB;
-  --white: #FFFFFF;
-  --ink: #1E2B37;
-  --ink-muted: #52616E;
-
-  --hair: rgba(21, 47, 70, 0.13);
-  --hair-dark: rgba(210, 179, 117, 0.22);
-  --hair-white: rgba(255, 255, 255, 0.14);
-  --shadow-soft: 0 30px 60px -30px rgba(14, 34, 51, 0.26);
-
-  --f-display: "Italiana", Georgia, "Times New Roman", serif;
-  --f-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --f-quote: "Cormorant Garamond", Georgia, serif;
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  --kofc-blue: #1E6C93;
+  --kofc-blue-dark: #155270;
+  --kofc-heading: #226E93;
+  --kofc-link: #006580;
+  --kofc-link-hover: #004A5E;
+  --kofc-sky: #49AAD4;
+  --kofc-tint: #EAF2F6;
+  --kofc-tint-border: #B8D2DF;
+  --kofc-gray: #F0F0F0;
+  --kofc-border: #E0E0E0;
+  --kofc-form-border: #595959;
+  --kofc-charcoal: #212121;
+  --kofc-charcoal-deep: #181818;
+  --kofc-ink: #212121;
+  --kofc-muted: #515151;
+  --kofc-red: #B91C1C;
+  --kofc-white: #FFFFFF;
 }
 
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+}
+
+/* Optional "Larger +" mode toggled from top bar — scales all rem sizes cleanly */
+html.text-scale-large {
+  font-size: 18px;
 }
 
 body {
-  background-color: var(--cream);
-  color: var(--ink);
-  font-family: var(--f-sans);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
+  background-color: var(--kofc-white);
+  color: var(--kofc-ink);
+  font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif;
+  font-size: 1.1875rem; /* 19px mobile default */
+  line-height: 1.72;
+  letter-spacing: 0.01em;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-::selection {
-  background: rgba(210, 179, 117, 0.35);
-  color: var(--navy);
-}
-
-/* Reserve space for fixed mobile bottom bar inside dark footer */
-@media (max-width: 767px) {
-  footer {
-    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+@media (min-width: 640px) {
+  body {
+    font-size: 1.25rem; /* 20px comfortable desktop default for senior readers */
   }
 }
 
-/* Accessible focus ring across light and dark surfaces */
+h1, h2, h3, h4 {
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+/* Reserve space for fixed mobile contact bar at the bottom of the footer */
+@media (max-width: 767px) {
+  footer {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Strong, unmistakable keyboard focus outlines */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline: 3px solid var(--kofc-blue);
+  outline-offset: 3px;
 }
 
-/* ==========================================================================
-   Layout Container & Alternating Original Brand Surfaces
-   ========================================================================== */
-.arch-wrap {
-  width: 100%;
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 20px;
-  padding-right: 20px;
+header a:focus-visible,
+header button:focus-visible,
+.kofc-topbar a:focus-visible,
+.kofc-topbar button:focus-visible,
+.kofc-bottom-bar a:focus-visible,
+.mobile-sticky-bar a:focus-visible {
+  outline-color: var(--kofc-sky);
 }
 
-@media (min-width: 768px) {
-  .arch-wrap {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .arch-wrap {
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-}
-
-.arch-sec {
-  padding-top: 84px;
-  padding-bottom: 84px;
-}
-
-@media (min-width: 768px) {
-  .arch-sec {
-    padding-top: 120px;
-    padding-bottom: 120px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .arch-sec {
-    padding-top: 136px;
-    padding-bottom: 136px;
-  }
-}
-
-.surface-white {
-  background-color: var(--white);
-  color: var(--ink);
-}
-
-.surface-cream {
-  background-color: var(--cream);
-  color: var(--ink);
-}
-
-.surface-navy {
-  background-color: var(--navy);
-  color: var(--white);
-}
-
-.surface-navy-dark {
-  background-color: var(--navy-dark);
-  color: var(--white);
-}
-
-/* ==========================================================================
-   Typography Primitives
-   ========================================================================== */
-.arch-label {
-  display: block;
-  font-family: var(--f-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.26em;
-  line-height: 1.4;
-}
-
-.arch-h1 {
-  font-family: var(--f-display);
-  font-size: clamp(2.65rem, 4.7vw, 4.65rem);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  line-height: 1.02;
-  color: var(--white);
-}
-
-.arch-title {
-  font-family: var(--f-display);
-  font-size: 2rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 1.06;
-}
-
-@media (min-width: 768px) {
-  .arch-title {
-    font-size: 2.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .arch-title {
-    font-size: 3rem;
-  }
-}
-
-.arch-lead {
-  font-family: var(--f-sans);
-  font-size: 1.0625rem;
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--ink-muted);
-}
-
-@media (min-width: 768px) {
-  .arch-lead {
-    font-size: 1.125rem;
-  }
-}
-
-.surface-navy .arch-lead,
-.surface-navy-dark .arch-lead {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.arch-quote {
-  font-family: var(--f-quote);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.375;
-}
-
-/* ==========================================================================
-   Signature Dual-Box Split CTA Buttons (.arch-btn) — Navy & Gold Palette
-   ========================================================================== */
-.arch-btn {
-  display: inline-flex;
-  align-items: stretch;
-  gap: 4px;
-  text-decoration: none;
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  max-width: 100%;
-}
-
-.arch-btn--full {
-  width: 100%;
-}
-
-.arch-btn--full .arch-btn__main {
-  flex: 1 1 auto;
-}
-
-.arch-btn__main {
-  position: relative;
+/* Top-bar Text Size toggle buttons (Normal / Larger +) */
+.kofc-text-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.25rem;
-  padding: 0.75rem 1.85rem;
-  font-family: var(--f-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  line-height: 1.15;
-  overflow: hidden;
-  transition: color 360ms var(--ease-editorial), border-color 360ms var(--ease-editorial);
-}
-
-.arch-btn--sm .arch-btn__main {
-  min-height: 2.75rem;
-  padding: 0.65rem 1.4rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-}
-
-.arch-btn__main::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--navy);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 420ms var(--ease-editorial);
-  z-index: 0;
-}
-
-.arch-btn__text {
-  position: relative;
-  z-index: 1;
-}
-
-.arch-btn:hover .arch-btn__main::before,
-.arch-btn:focus-visible .arch-btn__main::before {
-  transform: scaleX(1);
-}
-
-/* Variant: Light Cream/White fill (Hero & Header over dark Hero) */
-.arch-btn--light .arch-btn__main {
-  background-color: var(--cream);
-  color: var(--navy);
-  border: 1px solid var(--cream);
-}
-
-.arch-btn--light .arch-btn__main::before {
-  background-color: var(--gold);
-}
-
-.arch-btn--light:hover .arch-btn__main,
-.arch-btn--light:focus-visible .arch-btn__main {
-  color: var(--navy-dark);
-  border-color: var(--gold);
-}
-
-/* Variant: Primary Gold CTA (Book an Appointment on Deep Navy Contact section) */
-.arch-btn--gold .arch-btn__main {
-  background-color: var(--gold);
-  color: var(--navy-dark);
-  border: 1px solid var(--gold);
-}
-
-.arch-btn--gold .arch-btn__main::before {
-  background-color: var(--gold-hover);
-}
-
-.arch-btn--gold:hover .arch-btn__main,
-.arch-btn--gold:focus-visible .arch-btn__main {
-  color: var(--navy-dark);
-  border-color: var(--gold-hover);
-}
-
-/* Variant: Outline on Light Surfaces (White & Warm Cream) */
-.arch-btn--outline .arch-btn__main {
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  border: 1.5px solid #9E9E9E;
   background-color: transparent;
-  color: var(--navy);
-  border: 1px solid rgba(21, 47, 70, 0.35);
+  color: var(--kofc-white);
+  font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
-.arch-btn--outline .arch-btn__main::before {
-  background-color: var(--navy);
+.kofc-text-toggle:hover,
+.kofc-text-toggle:focus-visible {
+  border-color: var(--kofc-sky);
+  color: var(--kofc-sky);
 }
 
-.arch-btn--outline:hover .arch-btn__main,
-.arch-btn--outline:focus-visible .arch-btn__main {
-  color: var(--white);
-  border-color: var(--navy);
+.kofc-text-toggle[aria-pressed="true"] {
+  background-color: var(--kofc-sky);
+  border-color: var(--kofc-sky);
+  color: #111111;
 }
 
-/* Variant: Outline on Dark Navy Surfaces (Knights CTA, Save My Contact) */
-.arch-btn--outline-dark .arch-btn__main {
-  background-color: transparent;
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+/* Clear underlined inline links (matches kofc.ab.ca #006580 petrol teal) */
+.kofc-link {
+  color: var(--kofc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  font-weight: 700;
+  transition: color 150ms ease;
 }
 
-.arch-btn--outline-dark .arch-btn__main::before {
-  background-color: var(--gold);
+.kofc-link:hover,
+.kofc-link:focus-visible {
+  color: var(--kofc-link-hover);
 }
 
-.arch-btn--outline-dark:hover .arch-btn__main,
-.arch-btn--outline-dark:focus-visible .arch-btn__main {
-  color: var(--navy-dark);
-  border-color: var(--gold);
+/* Large, crisp, unmistakable buttons (58px minimum height for senior tap/click ease) */
+.kofc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 58px;
+  padding: 0.9rem 1.9rem;
+  border-radius: 5px;
+  font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif;
+  font-size: 1.1875rem; /* 19px bold */
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
-/* Variant: Solid Deep Navy CTA (Callback Form Submit, LinkedIn CTA, Mobile Menu CTA) */
-.arch-btn--solid .arch-btn__main {
-  background-color: var(--navy);
-  color: var(--white);
-  border: 1px solid var(--navy);
+.kofc-btn--compact {
+  min-height: 50px;
+  padding: 0.65rem 1.5rem;
+  font-size: 1.125rem; /* 18px bold */
 }
 
-.arch-btn--solid .arch-btn__main::before {
-  background-color: var(--navy-light);
+/* Primary CTA: kofc.ab.ca Steel-Teal Blue (#1E6C93) + White text */
+.kofc-btn-primary {
+  background-color: var(--kofc-blue);
+  border: 2px solid var(--kofc-blue);
+  color: var(--kofc-white);
 }
 
-.arch-btn--solid:hover .arch-btn__main,
-.arch-btn--solid:focus-visible .arch-btn__main {
-  color: var(--white);
-  border-color: var(--navy-light);
+.kofc-btn-primary:hover,
+.kofc-btn-primary:focus-visible {
+  background-color: var(--kofc-blue-dark);
+  border-color: var(--kofc-blue-dark);
+  color: var(--kofc-white);
 }
 
-.arch-btn:disabled {
-  opacity: 0.6;
+/* Outline CTA on White: Steel-Teal Blue border + Dark Steel text */
+.kofc-btn-outline {
+  background-color: var(--kofc-white);
+  border: 2px solid var(--kofc-blue);
+  color: var(--kofc-blue-dark);
+}
+
+.kofc-btn-outline:hover,
+.kofc-btn-outline:focus-visible {
+  background-color: var(--kofc-tint);
+  border-color: var(--kofc-blue-dark);
+  color: var(--kofc-blue-dark);
+}
+
+.kofc-btn:disabled {
+  background-color: var(--kofc-border);
+  border-color: var(--kofc-border);
+  color: #595959;
   cursor: not-allowed;
 }
 
-.arch-btn:disabled:hover .arch-btn__main::before {
-  transform: scaleX(0);
-}
-
-/* ==========================================================================
-   00. Fixed Sticky Transparent-to-Frosted Header
-   ========================================================================== */
-.arch-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 60;
-  padding-top: 18px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color 360ms var(--ease-editorial),
-    border-color 360ms var(--ease-editorial),
-    padding 320ms var(--ease-editorial),
-    color 320ms var(--ease-editorial);
-}
-
-.arch-header.is-light {
-  background-color: transparent;
-  color: var(--white);
-}
-
-.arch-header.is-solid {
-  background-color: rgba(247, 245, 239, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom-color: var(--hair);
-  color: var(--navy);
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-.arch-header__grid {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-@media (min-width: 1024px) {
-  .arch-header__grid {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 24px;
-  }
-}
-
-.arch-nav-link {
-  position: relative;
-  display: inline-block;
-  padding: 6px 0;
-  font-family: var(--f-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  line-height: 1.2;
-  color: inherit;
-  text-decoration: none;
-}
-
-.arch-nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 320ms var(--ease-editorial);
-}
-
-.arch-header.is-solid .arch-nav-link::after {
-  background-color: var(--gold-text);
-}
-
-.arch-nav-link:hover::after,
-.arch-nav-link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* Header Brand Lockup adapts cleanly between transparent-on-dark and frosted-on-cream */
-.arch-brand-divider {
-  width: 1px;
-  height: 28px;
-  background-color: rgba(210, 179, 117, 0.45);
-  transition: background-color 320ms ease;
-}
-
-.arch-header.is-solid .arch-brand-divider {
-  background-color: rgba(21, 47, 70, 0.16);
-}
-
-.arch-brand-sub {
-  color: rgba(247, 245, 239, 0.78);
-  transition: color 320ms ease;
-}
-
-.arch-header.is-solid .arch-brand-sub {
-  color: var(--ink-muted);
-}
-
-/* Header CTA adapts to Deep Navy button when header transitions onto Warm Cream */
-.arch-header.is-solid .arch-header-cta .arch-btn__main {
-  background-color: var(--navy);
-  color: var(--white);
-  border-color: var(--navy);
-}
-
-.arch-header.is-solid .arch-header-cta .arch-btn__main::before {
-  background-color: var(--navy-light);
-}
-
-.arch-header.is-solid .arch-header-cta:hover .arch-btn__main,
-.arch-header.is-solid .arch-header-cta:focus-visible .arch-btn__main {
-  color: var(--white);
-  border-color: var(--navy-light);
-}
-
-/* ==========================================================================
-   01. Full-Bleed Sanctuary Split Hero (Portrait Left, Deep Navy Copy Right)
-   ========================================================================== */
-.arch-hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  background-color: var(--navy-dark);
-  color: var(--white);
-  overflow: hidden;
-}
-
-@media (min-width: 1024px) {
-  .arch-hero {
-    min-height: clamp(680px, 100svh, 900px);
-  }
-}
-
-.arch-hero__media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.arch-hero__bg {
-  width: 100%;
-  height: 112%;
-  object-fit: cover;
-  object-position: left center;
-  filter: saturate(0.72) contrast(1.03) brightness(0.92);
-  transform: scale(1.06);
-  transition: transform 2.4s var(--ease-editorial);
-  will-change: transform;
-}
-
-.arch-hero.is-ready .arch-hero__bg {
-  transform: scale(1);
-}
-
-/* Deep Navy atmospheric veil preserving left sanctuary & seamless solid navy right half */
-.arch-hero__veil {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(14, 34, 51, 0.88) 0%,
-    rgba(14, 34, 51, 0.80) 48%,
-    rgba(14, 34, 51, 0.42) 76%,
-    rgba(14, 34, 51, 0.65) 100%
-  );
-}
-
-@media (min-width: 1024px) {
-  .arch-hero__veil {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(14, 34, 51, 0.28) 0%,
-        rgba(14, 34, 51, 0.14) 24%,
-        rgba(14, 34, 51, 0.36) 42%,
-        rgba(14, 34, 51, 0.90) 53%,
-        rgba(14, 34, 51, 0.96) 100%
-      ),
-      linear-gradient(180deg, rgba(10, 26, 40, 0.58) 0%, transparent 24%, transparent 74%, rgba(10, 26, 40, 0.45) 100%);
-  }
-}
-
-.arch-hero__inner {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  padding-top: 108px;
-  padding-bottom: 0;
-}
-
-@media (min-width: 1024px) {
-  .arch-hero__inner {
-    padding-top: 112px;
-    padding-bottom: 64px;
-  }
-}
-
-.arch-hero__main {
-  position: relative;
-  z-index: 12;
-  max-width: 580px;
-}
-
-@media (min-width: 1024px) {
-  .arch-hero__main {
-    margin-left: auto;
-    width: 50%;
-    max-width: 640px;
-    padding-left: clamp(24px, 3.5vw, 52px);
-  }
-}
-
-.arch-hero__copy-shadow {
-  text-shadow: 0 2px 14px rgba(10, 24, 38, 0.55);
-}
-
-/* Warm-cream pill primary CTA button (no arrow) */
-.arch-hero-pill {
+/* Header navigation links (large 19px crisp white on #212121 charcoal bar, #49AAD4 active/hover) */
+.kofc-nav-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 3.35rem;
-  padding: 0.85rem 2.1rem;
-  border-radius: 9999px;
-  background-color: #F5EFE1;
-  color: var(--navy);
-  font-family: var(--f-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  line-height: 1;
+  min-height: 48px;
+  padding: 0.35rem 0.6rem;
+  font-size: 1.1875rem; /* 19px */
+  font-weight: 700;
+  color: var(--kofc-white);
   text-decoration: none;
-  box-shadow: 0 12px 28px -10px rgba(6, 16, 26, 0.55);
-  transition: background-color 260ms var(--ease-editorial), color 260ms ease, transform 260ms var(--ease-editorial);
+  border-bottom: 3px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 
-.arch-hero-pill:hover,
-.arch-hero-pill:focus-visible {
-  background-color: var(--gold);
-  color: var(--navy-dark);
-  transform: translateY(-1px);
+.kofc-nav-link:hover,
+.kofc-nav-link:focus-visible,
+.kofc-nav-link.is-active {
+  color: var(--kofc-sky);
+  border-bottom-color: var(--kofc-sky);
 }
 
-/* Hero circular phone icon + Call Me action */
-.arch-hero-call {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--white);
-  text-decoration: none;
-  transition: color 240ms ease;
+/* Bright solid white hero (no gradients — matches kofc.ab.ca clean white canvas) */
+.kofc-hero {
+  background-color: var(--kofc-white);
+  color: var(--kofc-ink);
+  border-bottom: 1px solid var(--kofc-border);
 }
 
-.arch-hero-call__circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background-color: rgba(255, 255, 255, 0.04);
-  color: var(--white);
-  transition: border-color 240ms ease, background-color 240ms ease, color 240ms ease;
-}
-
-.arch-hero-call__label {
-  font-family: var(--f-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-  transition: border-color 240ms ease, color 240ms ease;
-}
-
-.arch-hero-call:hover .arch-hero-call__circle,
-.arch-hero-call:focus-visible .arch-hero-call__circle {
-  border-color: var(--gold);
-  background-color: rgba(210, 179, 117, 0.12);
-  color: var(--gold);
-}
-
-.arch-hero-call:hover .arch-hero-call__label,
-.arch-hero-call:focus-visible .arch-hero-call__label {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
-}
-
-/* Desktop Left Cutout Portrait + Lower-Right Blazer Namecard */
-.arch-hero__dport {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .arch-hero__dport {
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    position: absolute;
-    left: clamp(9%, 11.5vw, 178px);
-    bottom: 0;
-    z-index: 11;
-    height: calc(100% - 96px);
-    max-height: 750px;
-    pointer-events: none;
-  }
-}
-
-.arch-hero__portrait-slot {
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-}
-
-.arch-hero__cutout {
-  height: 100%;
-  width: auto;
-  max-width: 39vw;
-  object-fit: contain;
-  object-position: bottom center;
-  filter: drop-shadow(0 24px 36px rgba(6, 16, 26, 0.55));
-  user-select: none;
-}
-
-/* If user later drops a non-cutout studio photo into config.js, frame it cleanly */
-.arch-hero__custom-photo {
-  height: 82%;
-  width: 380px;
-  object-fit: cover;
-  object-position: top center;
-  border: 1px solid rgba(210, 179, 117, 0.30);
-  box-shadow: 0 28px 56px rgba(8, 20, 32, 0.48);
-}
-
-/* Crisp warm-white Valence Joseph tag positioned on lower-right edge of blazer */
-.arch-namecard {
-  position: absolute;
-  right: -34px;
-  bottom: 22px;
-  z-index: 14;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 248px;
-  background-color: #F7F5EF;
-  color: var(--navy);
-  border-radius: 6px;
-  padding: 14px 22px 14px 18px;
-  box-shadow: 0 18px 38px rgba(6, 16, 26, 0.42);
-  pointer-events: auto;
-}
-
-.arch-namecard__bar {
-  width: 2px;
-  height: 32px;
-  background-color: var(--gold);
-  flex-shrink: 0;
-}
-
-.arch-namecard__name {
-  font-family: var(--f-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--navy);
-  line-height: 1.25;
-}
-
-.arch-namecard__meta {
-  margin-top: 3px;
-  font-family: var(--f-sans);
-  font-size: 9.5px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  line-height: 1.4;
-  color: var(--ink-muted);
-}
-
-/* Mobile Hero Cutout + Namecard */
-.arch-hero__mport {
-  position: relative;
-  margin-top: 36px;
+/* Service card:
+   - Mobile (< 768px): clean 2x2 photo tile + centered underlined #006580 teal link
+   - Tablet/Desktop (>= 768px): crisp white bordered card with #1E6C93 top bar */
+.kofc-service-card {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  text-align: center;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-@media (min-width: 1024px) {
-  .arch-hero__mport {
+.kofc-service-card:focus-visible {
+  outline-offset: 4px;
+}
+
+.kofc-service-card__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--kofc-gray);
+}
+
+.kofc-service-card__body {
+  width: 100%;
+  padding: 0.85rem 0.2rem 0;
+}
+
+.kofc-service-card__title {
+  font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif;
+  font-size: 1.1875rem; /* 19px comfortable mobile tap label */
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--kofc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-wrap: balance;
+  transition: color 150ms ease;
+}
+
+.kofc-service-card:hover .kofc-service-card__title,
+.kofc-service-card:focus-visible .kofc-service-card__title {
+  color: var(--kofc-link-hover);
+}
+
+.kofc-service-card__cta {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.05rem 1.75rem;
+  background-color: var(--kofc-gray);
+  border-top: 1px solid var(--kofc-border);
+  color: var(--kofc-link);
+  font-size: 1.125rem; /* 18px bold */
+  font-weight: 700;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+@media (min-width: 768px) {
+  .kofc-service-card {
+    align-items: stretch;
+    justify-content: space-between;
+    text-align: left;
+    background-color: var(--kofc-white);
+    border: 1.5px solid var(--kofc-border);
+    border-top: 4px solid var(--kofc-blue);
+    border-radius: 6px;
+  }
+
+  .kofc-service-card:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .kofc-service-card__thumb {
     display: none;
   }
-}
 
-.arch-hero__mport-img {
-  width: min(300px, 80vw);
-  height: auto;
-  display: block;
-  object-fit: contain;
-  object-position: bottom center;
-  filter: drop-shadow(0 18px 28px rgba(8, 20, 32, 0.48));
-}
-
-.arch-namecard--mobile {
-  position: relative;
-  right: auto;
-  bottom: auto;
-  margin-top: -36px;
-  margin-bottom: 32px;
-  width: auto;
-  max-width: calc(100% - 16px);
-  min-width: 250px;
-  box-shadow: 0 12px 26px rgba(8, 20, 32, 0.32);
-}
-
-/* ==========================================================================
-   02. Credibility Architectural Bar (Original Deep Navy + Gold Ledger)
-   ========================================================================== */
-.arch-cred-bar {
-  background-color: var(--navy);
-  color: var(--white);
-  border-top: 1px solid rgba(210, 179, 117, 0.28);
-  border-bottom: 1px solid rgba(210, 179, 117, 0.28);
-}
-
-.arch-cred-item {
-  padding: 28px 20px;
-}
-
-@media (min-width: 768px) {
-  .arch-cred-item {
-    padding: 34px 28px;
+  .kofc-service-card__body {
+    padding: 1.85rem;
   }
-}
 
-/* ==========================================================================
-   03. About Section — Text Left, Editorial Solid-Cream Framed Photo Right
-   ========================================================================== */
-.surface-ivory-white {
-  background-color: #FAF9F6;
-  color: var(--ink);
-}
-
-.arch-about-rule {
-  width: 44px;
-  height: 1px;
-  background-color: var(--gold);
-}
-
-.arch-about-lead {
-  font-family: var(--f-sans);
-  font-size: 1.2rem;
-  font-weight: 400;
-  line-height: 1.48;
-  color: var(--gold-text);
-}
-
-@media (min-width: 768px) {
-  .arch-about-lead {
-    font-size: 1.32rem;
+  .kofc-service-card__title {
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-size: 1.5rem; /* 24px clear serif title */
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--kofc-heading);
+    text-decoration: none;
+    text-wrap: normal;
   }
-}
 
-.arch-photo-frame {
-  position: relative;
-  max-width: 440px;
-  width: 100%;
-}
-
-/* Solid warm-cream architectural backdrop block offset behind top-right of photo */
-.arch-photo-frame::before {
-  content: "";
-  position: absolute;
-  top: -16px;
-  right: -12px;
-  bottom: 28px;
-  left: 24px;
-  background-color: #EFEAE0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (min-width: 768px) {
-  .arch-photo-frame::before {
-    top: -28px;
-    right: -28px;
-    bottom: 36px;
-    left: 32px;
+  .kofc-service-card:hover,
+  .kofc-service-card:focus-visible {
+    border-color: var(--kofc-blue);
+    box-shadow: 0 6px 20px rgba(30, 108, 147, 0.12);
   }
-}
 
-.arch-photo-frame__img-wrap {
-  position: relative;
-  z-index: 1;
-  aspect-ratio: 1050 / 1320;
-  overflow: hidden;
-  background-color: var(--cream-deep);
-  box-shadow: 0 24px 52px -28px rgba(14, 34, 51, 0.28);
-}
-
-.arch-photo-frame__img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 700ms var(--ease-editorial);
-}
-
-.arch-photo-frame:hover .arch-photo-frame__img-wrap img {
-  transform: scale(1.025);
-}
-
-.arch-photo-frame__card {
-  position: relative;
-  z-index: 2;
-  margin-top: -24px;
-  margin-left: auto;
-  margin-right: 0;
-  max-width: 88%;
-  background-color: #FAF8F3;
-  border: 1px solid rgba(21, 47, 70, 0.08);
-  padding: 18px 22px;
-  box-shadow: 0 18px 40px -16px rgba(14, 34, 51, 0.22);
-}
-
-@media (min-width: 768px) {
-  .arch-photo-frame__card {
-    position: absolute;
-    right: -16px;
-    bottom: 20px;
-    margin-top: 0;
-    max-width: 268px;
+  .kofc-service-card:hover .kofc-service-card__title,
+  .kofc-service-card:focus-visible .kofc-service-card__title {
+    color: var(--kofc-blue-dark);
   }
-}
 
-/* ==========================================================================
-   04. How I Can Help — Warm Cream Ground + Elevated White 2x2 Quadrant Grid
-   ========================================================================== */
-.arch-sec--services {
-  padding-top: 72px;
-  padding-bottom: 72px;
-}
-
-@media (min-width: 1024px) {
-  .arch-sec--services {
-    padding-top: 96px;
-    padding-bottom: 96px;
+  .kofc-service-card__cta {
+    display: flex;
   }
-}
 
-.arch-eyebrow-bar {
-  display: inline-block;
-  width: 2px;
-  height: 12px;
-  background-color: var(--gold-text);
-  flex-shrink: 0;
-}
-
-.arch-cta-solid {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.4rem;
-  padding: 0.9rem 1.85rem;
-  background-color: var(--navy);
-  color: var(--white);
-  font-family: var(--f-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  line-height: 1;
-  text-decoration: none;
-  overflow: hidden;
-  transition: background-color 280ms var(--ease-editorial), color 280ms ease;
-}
-
-.arch-cta-solid:hover,
-.arch-cta-solid:focus-visible {
-  background-color: var(--navy-light);
-}
-
-.arch-services-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1px;
-  background-color: rgba(21, 47, 70, 0.10);
-  border: 1px solid rgba(21, 47, 70, 0.09);
-  border-top: 3px solid var(--gold);
-  box-shadow: 0 28px 60px -26px rgba(14, 34, 51, 0.18);
-}
-
-@media (min-width: 640px) {
-  .arch-services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.arch-service-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: left;
-  width: 100%;
-  min-height: 224px;
-  padding: 34px 30px;
-  background-color: var(--white);
-  border: 0;
-  cursor: pointer;
-  transition: background-color 260ms ease;
-}
-
-@media (min-width: 1024px) {
-  .arch-service-tile {
-    min-height: 248px;
-    padding: 42px 42px 38px;
-  }
-}
-
-.arch-service-tile::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--gold);
-  transition: width 360ms var(--ease-editorial);
-}
-
-.arch-service-tile:hover,
-.arch-service-tile:focus-visible {
-  background-color: #FCFBF8;
-}
-
-.arch-service-tile:hover::before,
-.arch-service-tile:focus-visible::before {
-  width: 100%;
-}
-
-.arch-service-tile__num {
-  display: block;
-  font-family: var(--f-display);
-  font-size: 2.75rem;
-  line-height: 1;
-  color: #9A7D43;
-  letter-spacing: 0.03em;
-}
-
-.arch-service-tile__title {
-  margin-top: 22px;
-  font-family: var(--f-sans);
-  font-size: 1.32rem;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--navy);
-  transition: color 240ms ease;
-}
-
-.arch-service-tile__desc {
-  margin-top: 10px;
-  font-size: 0.96rem;
-  font-weight: 300;
-  line-height: 1.65;
-  color: var(--ink-muted);
-  max-width: 34ch;
-}
-
-.arch-service-tile__action {
-  margin-top: 28px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.17em;
-  color: var(--navy);
-  transition: color 240ms ease;
-}
-
-.arch-service-tile__action-arrow {
-  display: inline-block;
-  transition: transform 280ms var(--ease-editorial);
-}
-
-.arch-service-tile:hover .arch-service-tile__title,
-.arch-service-tile:focus-visible .arch-service-tile__title,
-.arch-service-tile:hover .arch-service-tile__action,
-.arch-service-tile:focus-visible .arch-service-tile__action {
-  color: var(--gold-text);
-}
-
-.arch-service-tile:hover .arch-service-tile__action-arrow,
-.arch-service-tile:focus-visible .arch-service-tile__action-arrow {
-  transform: translateX(4px);
-}
-
-/* ==========================================================================
-   05. Knights of Columbus — Deep Navy Architectural 1px Grid + Hollow Letters
-   ========================================================================== */
-.arch-pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1px;
-  background-color: var(--hair-dark);
-  border: 1px solid var(--hair-dark);
-}
-
-@media (min-width: 640px) {
-  .arch-pillars-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .kofc-service-card:hover .kofc-service-card__cta,
+  .kofc-service-card:focus-visible .kofc-service-card__cta {
+    background-color: var(--kofc-blue);
+    border-top-color: var(--kofc-blue);
+    color: var(--kofc-white);
   }
 }
 
 @media (min-width: 1024px) {
-  .arch-pillars-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .kofc-service-card__body {
+    padding: 2.15rem;
   }
 }
 
-.arch-pillar-cell {
-  background-color: var(--navy);
-  padding: 28px 24px 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: background-color 320ms ease;
-}
-
-.arch-pillar-cell:hover {
-  background-color: var(--navy-dark);
-}
-
-.arch-hollow-letter {
-  font-family: var(--f-display);
-  font-size: 4.5rem;
-  line-height: 0.95;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.90);
-  user-select: none;
-  transition: -webkit-text-stroke-color 320ms ease;
-}
-
-.arch-pillar-cell:hover .arch-hollow-letter {
-  -webkit-text-stroke-color: var(--gold);
-}
-
-.arch-emblem-card {
-  background-color: rgba(14, 34, 51, 0.45);
-  border: 1px solid var(--hair-dark);
-  border-top: 3px solid var(--gold);
-  padding: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ==========================================================================
-   06. Communities Served — Warm Cream Ground + Availability Block + Gallery
-   ========================================================================== */
-.arch-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 9999px;
-  background-color: #EFE9DD;
-  padding: 9px 18px;
-  font-family: var(--f-sans);
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--ink);
-  line-height: 1.2;
-}
-
-.arch-pill svg {
-  width: 16px;
-  height: 16px;
-  color: var(--gold-text);
-  flex-shrink: 0;
-}
-
-.arch-gallery-card {
-  background-color: var(--white);
-  border: 1px solid var(--hair);
-  box-shadow: var(--shadow-soft);
-}
-
-.arch-gallery-card__img {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background-color: var(--cream-deep);
-}
-
-.arch-gallery-card__img img {
+/* Large, high-contrast accessible form controls (56px height, 19px text) */
+.kofc-input {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 700ms var(--ease-editorial);
+  min-height: 56px;
+  padding: 0.8rem 1.05rem;
+  background-color: var(--kofc-white);
+  border: 2px solid var(--kofc-form-border);
+  border-radius: 5px;
+  font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif;
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.45;
+  color: var(--kofc-ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-.arch-gallery-card:hover .arch-gallery-card__img img {
-  transform: scale(1.035);
+.kofc-input::placeholder {
+  color: var(--kofc-muted);
 }
 
-/* ==========================================================================
-   07. Contact & Callback — Deep Navy Surface + Gold-Capped Cards
-   ========================================================================== */
-.arch-dark-card {
-  background-color: rgba(14, 34, 51, 0.50);
-  border: 1px solid var(--hair-dark);
-  border-top: 3px solid var(--gold);
-  padding: 28px 24px;
-}
-
-@media (min-width: 640px) {
-  .arch-dark-card {
-    padding: 36px 36px;
-  }
-}
-
-.arch-form-card {
-  background-color: var(--white);
-  color: var(--ink);
-  border: 1px solid var(--hair);
-  border-top: 3px solid var(--gold);
-  padding: 28px 24px;
-  box-shadow: 0 30px 70px -25px rgba(8, 20, 32, 0.50);
-}
-
-@media (min-width: 640px) {
-  .arch-form-card {
-    padding: 44px 44px;
-  }
-}
-
-.arch-input {
-  width: 100%;
-  border-radius: 0;
-  border: 1px solid rgba(21, 47, 70, 0.20);
-  background-color: rgba(247, 245, 239, 0.55);
-  padding: 13px 14px;
-  font-family: var(--f-sans);
-  font-size: 0.9375rem;
-  color: var(--ink);
-  transition: border-color 220ms ease, background-color 220ms ease;
-}
-
-.arch-input::placeholder {
-  color: rgba(82, 97, 110, 0.65);
-}
-
-.arch-input:focus {
+.kofc-input:focus {
   outline: none;
-  background-color: var(--white);
-  border-color: var(--navy);
+  border-color: var(--kofc-blue);
+  box-shadow: 0 0 0 3px rgba(30, 108, 147, 0.24);
 }
 
-select.arch-input {
+select.kofc-input {
   cursor: pointer;
 }
 
-/* ==========================================================================
-   Editorial Scroll Reveal Choreography
-   ========================================================================== */
-.js-enabled .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms var(--ease-editorial), transform 750ms var(--ease-editorial);
+/* Sticky mobile bottom bar safe-area support */
+.mobile-sticky-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
 }
 
-.js-enabled .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Accessible dialog modal backdrop */
+dialog::backdrop {
+  background: rgba(33, 33, 33, 0.72);
 }
-
-.js-enabled .hero-stagger {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 720ms var(--ease-editorial), transform 760ms var(--ease-editorial);
-}
-
-.js-enabled .arch-hero.is-ready .hero-stagger {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-delay-1 { transition-delay: 80ms; }
-.hero-delay-2 { transition-delay: 180ms; }
-.hero-delay-3 { transition-delay: 300ms; }
-.hero-delay-4 { transition-delay: 420ms; }
-.hero-delay-5 { transition-delay: 520ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .arch-hero__bg {
-    transform: none !important;
+  .kofc-btn,
+  .kofc-link,
+  .kofc-nav-link,
+  .kofc-text-toggle,
+  .kofc-service-card,
+  .kofc-service-card__title,
+  .kofc-service-card__thumb img,
+  .kofc-service-card__cta,
+  .kofc-input {
     transition: none;
   }
-  .js-enabled .reveal,
-  .js-enabled .hero-stagger {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .arch-btn__main::before,
-  .arch-service-tile,
-  .arch-service-tile::before,
-  .arch-header {
-    transition: none;
-  }
-}
-
-/* ==========================================================================
-   Sticky Mobile Contact Bar & Accessible Modals
-   ========================================================================== */
-.mobile-sticky-bar {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-shadow: 0 -8px 28px rgba(14, 34, 51, 0.35);
-}
-
-dialog::backdrop {
-  background: rgba(14, 34, 51, 0.72);
-  backdrop-filter: blur(3px);
 }
